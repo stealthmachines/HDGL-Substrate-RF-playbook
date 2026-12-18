@@ -23,7 +23,7 @@ survives, or re-clone from the latest bundle.
 - Import sources **as given** in their own commit, unchanged, so later diffs
   show exactly what was fixed.
 
-## 2. Port one layer
+## 2. Port one layer (weigh it against MODUS_OPERANDI.md first)
 - One layer = one `.asm` under `layerN_*/`, included by
   `layer3_lattice/substrate.asm`. Three builds from the same file:
   STANDALONE, LINKED (hosted ELF, `ld` only, stdin shell) and METAL (flat
@@ -53,7 +53,11 @@ survives, or re-clone from the latest bundle.
   passed, F failed`, exit status = pass/fail. `make gateN` runs it.
 - Rerun ALL gates, one at a time (`scripts/verify-all.sh`).
 
-## 6. Commit, package, report
+## 6. Show it
+- Record the VGA console session (LESSONS: "Showing Josef a QEMU run") and
+  attach the video; on real hardware, film the monitor/TV.
+
+## 7. Commit, package, report
 - `scripts/commit-as-josef.sh "message"`.
 - `scripts/package.sh N` → `HDGL-Substrate-RF-gateN.zip` (source + image +
   logs + sample wav) and `.bundle` (HEAD + master, full history).

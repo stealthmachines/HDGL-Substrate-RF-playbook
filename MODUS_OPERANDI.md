@@ -1,0 +1,51 @@
+# Modus operandi (hardwired: read first, weigh every choice against it)
+
+Josef, 2026-12-18. These are preferences that decide between designs. When
+two ways work, take the one higher on these lists. They sit above any
+default habit of the worker.
+
+## 1. Analog over digital
+- **Analog-over-digital is the goal**: carry information as waves (tones,
+  amplitude, phase, timing) through real analog paths, using digital
+  hardware only as the means. A sound card's DAC → cable/radio → ADC is
+  the reference path; a digital shortcut (reading the DMA ring, QEMU's wav
+  file) is a test aid, never the product.
+- Prefer **real hardware** over emulation. QEMU is a tool for catching
+  crashes; it can't show the analog behaviour, and must not pull the
+  design back toward conventional digital habits.
+- When something is digital, **say so plainly**; never label digital as
+  analog. Then name the step that would make it analog.
+- Analog assets on the bench (use them): HDMI → AV converter, 15-1273 RF
+  modulator, digital converters with analog passthrough, VCRs with analog
+  passthrough, 3.5 mm stereo ↔ AV cords (sound card), Roxio USB ↔ AV /
+  S-video capture (Windows only).
+
+## 2. Elegance through consolidation
+- Fewer, deeper pieces. Fold a new need into an existing layer before
+  adding a layer; one mechanism serving two purposes beats two mechanisms.
+- Reuse Josef's existing work before writing new (Router64, Overlord,
+  ZCHG-hole, HDGL-SQL, the forum designs). Don't reinvent bare metal:
+  his projects already reach it.
+- Remove what a change makes redundant in the same change.
+
+## 3. Language order
+**HDGL (his .hdgl glyph language and designs) > assembly > C > anything
+else.** No Python: not in the OS, and avoided in tooling too. Existing
+Python test helpers are debt to retire (see DEBT below). Host-side tools,
+when unavoidable, are C; better still, the HDGL OS checks itself on a
+second bare-metal machine.
+
+## 4. Purity
+- No third-party anything in what we ship (libraries, algorithms, crypto,
+  protocols). Build tools (nasm, ld, a C compiler, QEMU) are tools, not
+  parts.
+- His designs as given; work inside his axioms creatively.
+
+## DEBT (against the above, to retire)
+| Item | Why it exists | Replace with |
+|---|---|---|
+| `tests/qemu_drive.py` | types shell lines into QEMU over COM1 | C helper, or shell + QEMU monitor `sendkey` (VGA + keyboard console exists now) |
+| `tests/wavcheck.py`, `tests/wavdemod.py` | host-side check of the audio file | the OS itself receiving through a real line-in (Gate 5), plus a C checker |
+| `tests/*_ref.c` | compare asm with the original C | stay (C is the original's language) |
+| Overlord's host tools (Python + scapy, Npcap on Windows) | Josef's working remote-control client | use as is for now; a C client later. Raw Ethernet on Windows needs a capture driver: open question |
+| `rf send` loopback reads the DMA ring | first proof of the modem | Gate 5: HDA input stream, DAC → cable → ADC |

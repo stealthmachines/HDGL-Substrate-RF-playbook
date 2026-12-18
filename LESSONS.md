@@ -24,3 +24,5 @@
 | Persistence test always empty | qemu_drive uses `-snapshot` | `QD_PERSIST=1` on a copy of the image |
 | Josef's `git fetch x.bundle` failed: "not a git repository" | fetch needs an existing repo | give `git clone` first (RELEASE.md); bundles must include HEAD |
 | Flash Λφ overflows | `fx_lambda` shifts x by 30: x < 2^33 | exact to frame 40, then Λφ(a_40) + (n − 40), stated plainly |
+| No serial cable on the bare-metal box: shell fills with junk | port 0x3F8 with no UART reads 0xFF (LSR "data ready" looks set) | treat LSR 0xFF as no UART; console also on VGA text + polled PC keyboard |
+| Showing Josef a QEMU run | serial-only output is invisible on a monitor | record the VGA console: QEMU `-display none`, monitor `screendump` every 0.2 s + `sendkey` typing, ffmpeg the frames (no Python) |

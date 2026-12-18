@@ -5,7 +5,7 @@ MBR (LBA0) → stage2 (LBA1, at 0x7E00: A20, E820 → 0x500, COM probe, base
 word at 0x7FEC, `.drive` at 0x7FD7; **stage2 is full**) → runtime64 (LBA
 2–65 at 0x8000, 32 KB): long mode, 1 GB identity map with 2 MB pages
 (PML4 0x1000 / PDPT 0x2000 / PD 0x3000), **no IDT/PIC/APIC, no rings**,
-serial shell `Router64-RF>`.
+shell `Router64-RF>` on VGA text + polled PC keyboard and COM1 (if a UART answers; LSR 0xFF = none).
 
 runtime64 additions: real-mode INT 13h loads the payload (LBA 256, ≤128
 sectors) to 0x60000; `.sub_boot_hook` / `.sub_shell_hook`; HDGL-SQL's router

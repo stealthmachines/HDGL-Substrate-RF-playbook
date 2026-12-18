@@ -1,7 +1,16 @@
 # Rules (Josef's, standing)
 
 These come from Josef directly. They override any tool default, template or
-habit.
+habit. The design preferences that decide between two working options are in
+MODUS_OPERANDI.md (analog over digital, consolidation, HDGL > asm > C, no
+Python).
+
+## Standing permission
+- Josef (2026-12-18): workers MAY modify this playbook at their own
+  discretion and use it as an extension of themselves. Keep it current:
+  when you learn a rule, a trap or a better way, write it here in the same
+  session. Commits stay authored and committed as Josef (rule 9); he does
+  not want any AI shown as a GitHub contributor.
 
 ## Source and design
 1. **Build from his material only.** His GitHub repos (stealthmachines/*,
@@ -15,7 +24,7 @@ habit.
    fine; they are not in the image.
 3. **Implement his design as given.** Don't debunk or "sanity check" the
    theory. Work inside his axioms creatively; ask questions afterwards.
-4. **Pure asm first, C only as a last resort.**
+4. **HDGL > assembly > C > anything else.** No Python (MODUS_OPERANDI.md).
 5. **Describe mechanisms plainly.** Never call a digital mechanism analog.
    Say what it really is (e.g. "loopback is digital: the receiver reads the
    DMA ring").

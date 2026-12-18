@@ -7,13 +7,16 @@ re-asking Josef for things he has already given.
 
 | File | Read it when |
 |---|---|
+| [MODUS_OPERANDI.md](MODUS_OPERANDI.md) | **first, always**: analog over digital, elegance through consolidation, HDGL > asm > C > anything else, no Python |
 | [RULES.md](RULES.md) | before anything. Josef's standing rules; they override defaults |
+| [UNIVERSALITY.md](UNIVERSALITY.md) | planning faces: Windows, Ubuntu, C64, Temple… as faces, by the HDGL-SQL contract-parity method |
+| [BARE_METAL.md](BARE_METAL.md) | working on real hardware: the bench, Overlord, the path off QEMU |
 | [WORKFLOW.md](WORKFLOW.md) | starting or resuming work: the gate loop, step by step |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | you need the boot chain, payload header, memory map or disk layout |
 | [GATES.md](GATES.md) | adding or changing a layer: what each gate proves and how it checks |
 | [LESSONS.md](LESSONS.md) | something hangs, is silent, or doesn't match: every trap hit so far |
 | [RELEASE.md](RELEASE.md) | handing a gate to Josef: commit, zip, bundle, his commands |
-| `scripts/` | `verify-all.sh` (build + every gate, one at a time), `package.sh` (zip + bundle), `commit-as-josef.sh` |
+| `scripts/` | `verify-all.sh` (build + every gate, one at a time), `package.sh` (zip + bundle), `commit-as-josef.sh`, `record-vga.sh` (video of the VGA console in QEMU) |
 
 The OS itself lives in its own repo, HDGL-Substrate-RF. This repo holds no
 OS code.
