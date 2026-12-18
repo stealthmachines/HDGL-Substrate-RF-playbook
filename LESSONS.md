@@ -30,3 +30,7 @@
 | Not knowing where a real machine stops | no output until the kernel's first line | breadcrumbs: MBR prints drive + lba/chs, runtime prints payload loaded / long mode / lattice seeding, all on screen (BIOS teletype, then VGA mirror continues below the BIOS lines) |
 | Josef ran `git pull x.bundle` in a plain folder | pull/fetch need a repo | always `git clone` a bundle into a new folder (RELEASE.md) |
 | `qemu-system-x86_64` not recognized on Windows | QEMU not installed / not on PATH | `winget install SoftwareFreedomConservancy.QEMU`, then call it by full path `& "C:\Program Files\qemu\qemu-system-x86_64.exe"` |
+| Testing DAC → cable → ADC with no hardware | QEMU's wav backend records output only | PulseAudio null sink "cable" (44.1 kHz, so the signal is resampled like a real path): sender `-audiodev pa,out.name=cable`, receiver `in.name=cable.monitor`; pass `server=` and set XDG_RUNTIME_DIR (tests/gate5.sh) |
+| AC'97 recording stopped after one lap | PCM-in halts when CIV reaches LVI | move LVI to (CIV + 30) & 31 on every poll |
+| AC'97 recorded silence (peak 0) | mic volume (0x0E) muted at reset, record gain 0 | unmute mic 0x0008, line-in 0x0808, record gain 0x0808, record select 0x0404 |
+| Receiver must listen for an unknown time | capture buffer fills | while no preamble is found, keep only the last 128 samples; onset level from 0.25 s of measured noise (max(300, 4 × peak)) |

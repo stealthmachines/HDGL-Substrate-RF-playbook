@@ -51,8 +51,11 @@
    plus a console opcode, so Josef's existing controller reaches the HDGL
    OS: push a new image, reboot, read the console, without touching the
    box.
-3. **Gate 5: the real analog loop**: HDA input stream (ADC) → the same
-   `rf_demod_poll`; line-out → 3.5 mm cable → line-in on the H81 itself,
+3. **Gate 5: the real analog loop** (receiver DONE in the OS, proven
+   between two QEMUs; next on real cable): `rf recv` on one machine,
+   `rf send` on the other. Bench order: QEMU on Windows (`-audiodev dsound`)
+   line-out → H81 line-in; H81 line-out → Windows mic → QEMU `rf recv`;
+   H81 line-out → line-in on the H81 itself,
    then H81 → second bare-metal box, then through the RF modulator / radio.
    Real noise, real attenuation, real SNR; thresholds from the preamble
    already adapt.

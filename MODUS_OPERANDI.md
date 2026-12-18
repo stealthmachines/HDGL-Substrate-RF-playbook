@@ -45,7 +45,7 @@ second bare-metal machine.
 | Item | Why it exists | Replace with |
 |---|---|---|
 | `tests/qemu_drive.py` | types shell lines into QEMU over COM1 | C helper, or shell + QEMU monitor `sendkey` (VGA + keyboard console exists now) |
-| `tests/wavcheck.py`, `tests/wavdemod.py` | host-side check of the audio file | the OS itself receiving through a real line-in (Gate 5), plus a C checker |
+| `tests/wavcheck.py`, `tests/wavdemod.py` | host-side check of the audio file | the OS itself receiving through a line-in: done in Gate 5 (`rf recv`); the wav checkers stay only as the guest-independent check of Gates 3–4, to retire |
 | `tests/*_ref.c` | compare asm with the original C | stay (C is the original's language) |
 | Overlord's host tools (Python + scapy, Npcap on Windows) | Josef's working remote-control client | use as is for now; a C client later. Raw Ethernet on Windows needs a capture driver: open question |
-| `rf send` loopback reads the DMA ring | first proof of the modem | Gate 5: HDA input stream, DAC → cable → ADC |
+| `rf send` loopback reads the DMA ring | first proof of the modem | done in Gate 5: `rf recv` hears only the ADC; next: a real 3.5 mm cable between two machines |
