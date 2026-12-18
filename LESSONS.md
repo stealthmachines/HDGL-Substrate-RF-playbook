@@ -26,3 +26,7 @@
 | Flash Λφ overflows | `fx_lambda` shifts x by 30: x < 2^33 | exact to frame 40, then Λφ(a_40) + (n − 40), stated plainly |
 | No serial cable on the bare-metal box: shell fills with junk | port 0x3F8 with no UART reads 0xFF (LSR "data ready" looks set) | treat LSR 0xFF as no UART; console also on VGA text + polled PC keyboard |
 | Showing Josef a QEMU run | serial-only output is invisible on a monitor | record the VGA console: QEMU `-display none`, monitor `screendump` every 0.2 s + `sendkey` typing, ffmpeg the frames (no Python) |
+| Real H81: blinking cursor, nothing else | boot sector had no partition table and no BPB gap: USB sticks get floppy/ZIP emulation, the BIOS writes geometry into bytes 11–61 (our code) or reads go wrong | MBR now: `jmp short` + 62-byte BPB gap, far jump to 0000:7C00, active partition entry (type 0xDA, LBA 1, whole image), disk signature |
+| Not knowing where a real machine stops | no output until the kernel's first line | breadcrumbs: MBR prints drive + lba/chs, runtime prints payload loaded / long mode / lattice seeding, all on screen (BIOS teletype, then VGA mirror continues below the BIOS lines) |
+| Josef ran `git pull x.bundle` in a plain folder | pull/fetch need a repo | always `git clone` a bundle into a new folder (RELEASE.md) |
+| `qemu-system-x86_64` not recognized on Windows | QEMU not installed / not on PATH | `winget install SoftwareFreedomConservancy.QEMU`, then call it by full path `& "C:\Program Files\qemu\qemu-system-x86_64.exe"` |

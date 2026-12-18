@@ -1,7 +1,7 @@
 # Release: handing a gate to Josef
 
 ## What to produce (in the project's shared files folder)
-- `HDGL-Substrate-RF-gateN.zip`: `git archive` of HEAD + `build/`
+- `HDGL-Substrate-RF-gateN.zip` (N = the version name, never reused): `git archive` of HEAD + `build/`
   (image, gate logs, a sample wav). A ready-to-boot image he can `dd`.
 - `HDGL-Substrate-RF-gateN.bundle`: `git bundle create X HEAD master`. One
   bundle holds the **whole history**: imports, gate 1 … gate N, one OS.
@@ -9,24 +9,30 @@
 
 `scripts/package.sh N /path/to/out` does both.
 
-## The commands to give him (Windows PowerShell or any shell)
+## Versions never overwrite each other (Josef, 2026-12-18)
+- Every delivery is a **new version name** (`gate1` … `gate4`, `gate4b`,
+  `gate4c`, …; playbook `playbook-1`, `playbook-2`, …). Its files carry the
+  name: `HDGL-Substrate-RF-gate4c.zip`, `HDGL-Substrate-RF-gate4c.bundle`.
+  Never reuse a name, never replace a delivered file.
+- On his machine: each version is cloned into **its own folder** named
+  after the version. Nothing is ever pulled into an older folder.
+- On GitHub: each version is pushed as **its own branch** (`gate4c`) plus a
+  tag (`release-gate4c`). `master` is left as it is unless Josef decides to
+  move it. Never force-push, never delete a branch.
 
-First time, a new folder (a bundle is cloned, not fetched):
+## The commands to give him (Windows PowerShell)
 
-    git clone -b master HDGL-Substrate-RF-gateN.bundle HDGL-Substrate-RF
-    cd HDGL-Substrate-RF
+Run in the folder holding the bundles (cloned folders get a `-git` suffix
+so they don't collide with the unzipped release folders):
 
-To publish it to a new empty GitHub repo he created himself:
+    cd "C:\Users\Owner\Downloads\Deploy World Computer"
+    $v = "gate4c"
+    git clone -b master "HDGL-Substrate-RF-$v.bundle" "HDGL-Substrate-RF-$v-git"
+    git -C "HDGL-Substrate-RF-$v-git" push https://github.com/stealthmachines/HDGL-Substrate-RF.git "HEAD:refs/heads/$v" "HEAD:refs/tags/release-$v"
 
-    git remote add github https://github.com/stealthmachines/HDGL-Substrate-RF.git
-    git push github master
-
-Later gates, inside the existing clone:
-
-    git pull ..\HDGL-Substrate-RF-gateN+1.bundle master
-    git push github master
-
-Never `--force` on a branch he has published; never delete branches.
+Same for the playbook with `HDGL-Substrate-RF-playbook-<n>.bundle` and the
+playbook repo URL. `git fetch`/`git pull` only work inside a cloned folder:
+a bundle on its own is always `git clone`d first.
 
 ## Report shape
 1. Outcome line: which gates pass, with counts.

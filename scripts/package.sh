@@ -5,6 +5,10 @@
 n=$1; out=$2; cd "${3:-.}" || exit 1
 [ -n "$n" ] && [ -d "$out" ] || { echo "usage: package.sh N OUTDIR [repo]"; exit 1; }
 z=$out/HDGL-Substrate-RF-gate$n.zip
+# versions never overwrite each other: a delivered name is never reused
+for f in "$z" "$out/HDGL-Substrate-RF-gate$n.bundle"; do
+  [ -e "$f" ] && { echo "  $f exists: pick a new version name"; exit 1; }
+done
 work=$(mktemp -d)
 git archive --prefix=HDGL-Substrate-RF/ -o "$work/p.zip" HEAD || exit 1
 mkdir -p "$work/HDGL-Substrate-RF/build"
