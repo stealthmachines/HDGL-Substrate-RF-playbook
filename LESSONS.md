@@ -1,0 +1,26 @@
+# Lessons: traps hit, and the fix
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Router hangs after edits to stage2 | stage2 is exactly full; COM base 0x7FEC / 0x7FF0 live in its padding | don't grow stage2; read the drive from `.drive` at 0x7FD7 (Makefile checks it hasn't moved) |
+| QEMU "failed to get write lock" | parallel runs on one image | `-snapshot` (qemu_drive.py default) |
+| float4096 wrong on long runs | carry not propagated; equal-compare bug in the original | fixed in the port, noted in LAYER_MAP |
+| Faces never LOCK | phi_lattice_consensus summed 128 slots in 32 bits and wrapped | 64-bit sum (router's own copy untouched) |
+| phi_pool lock states differ from C | C's A_EPS = 1e-9 and 64-bit spin | emulate A_EPS (×10^9 when A = 0), spin 64-bit; d_bits still differ by 3 bits (fixed point vs double), stated plainly |
+| atan2 imprecise for small inputs | CORDIC precision | scale inputs up until bit 39 is set |
+| HDA plays silence | QEMU ignores byte writes to SD_CTL+2 | write SD_CTL as a dword |
+| HDA gain zero | set an amp on a pin with no out amp of its own → DAC gain zeroed | only touch amps the widget reports |
+| wav truncated / start missing | QEMU wav backend buffers | silent lead-in and tail; qemu_drive terminates, never kills |
+| AC'97 underruns | CIV/PICB read race | re-read CIV after PICB |
+| 44.1k ladder leaks between rungs | rectangular window | Hann window, W = 1024 in wavcheck |
+| `rf cal` took the `ac97` path | option matched on one byte ('a' in "cal") | match whole dword `'ac97'`, word `'44'` |
+| Gate 3 wav check flaky | two gates at once: QEMU wav capture follows host timing | run gates one at a time (`verify-all.sh`) |
+| segfault in zd_encode | `add rsi, [dword]` loaded a qword | `mov eax, [x]; add rsi, rax` |
+| nasm: invalid effective address | `[rel label + reg]` (RIP-relative can't take an index) | `[abs label + reg]` in the flat METAL build, or `lea` first |
+| Makefile built the wrong file | `$<` picked from a wildcard list | list the top file first |
+| HDGL-SQL store in the payload overwrote things | store uses 0x1000000–0x3DFFFFF | moved C64/DMA/capture below 0xEFF000, basin to 0x4000000 |
+| `sql` hangs on Q35 | no legacy IDE channel (AHCI only), ATA status reads 0xFF, BSY never clears | runtime checks status 0xFF and says "no IDE/ATA disk channel" |
+| Capturing the store's output | it prints through the vector at 0xEFF000 | payload points the vector at its own sink (forwards to the console when not capturing) |
+| Persistence test always empty | qemu_drive uses `-snapshot` | `QD_PERSIST=1` on a copy of the image |
+| Josef's `git fetch x.bundle` failed: "not a git repository" | fetch needs an existing repo | give `git clone` first (RELEASE.md); bundles must include HEAD |
+| Flash Λφ overflows | `fx_lambda` shifts x by 30: x < 2^33 | exact to frame 40, then Λφ(a_40) + (n − 40), stated plainly |
