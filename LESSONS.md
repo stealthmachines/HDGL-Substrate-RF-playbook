@@ -34,3 +34,4 @@
 | AC'97 recording stopped after one lap | PCM-in halts when CIV reaches LVI | move LVI to (CIV + 30) & 31 on every poll |
 | AC'97 recorded silence (peak 0) | mic volume (0x0E) muted at reset, record gain 0 | unmute mic 0x0008, line-in 0x0808, record gain 0x0808, record select 0x0404 |
 | Receiver must listen for an unknown time | capture buffer fills | while no preamble is found, keep only the last 128 samples; onset level from 0.25 s of measured noise (max(300, 4 × peak)) |
+| H81 (Lynx Point 8086:8C20): HDA present and enabled, but our init said "no controller found" | init failure fell through to the "none" message; Intel PCH HDA DMA is not snooped by default, so the controller reads stale CORB/BDL from memory while ours sit in cache (QEMU always snoops) | clear DEVC (cfg 0x78) bit 11 + TCSEL (0x44) 2:0, clflush CORB/RIRB entries; on failure print the step + GCTL/STATESTS/codec vendor |
