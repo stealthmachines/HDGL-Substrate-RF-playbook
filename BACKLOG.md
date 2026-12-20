@@ -64,6 +64,7 @@
 - gate6s on H81: TempleOS ANSWERS OUR KEYBOARD ("Install onto hard drive? NO", then "Take Tour(y or n)?"); clock runs, 1 interrupt per tick, CPU idle 1%.
 - gate6t on H81: face screen in place (top 23 rows), one status line per command; Josef asked for photo. gate6u: console basics (PgUp/PgDn scrollback at 0x0CD0000, arrow history 0x0CDB000, reboot/halt/cls/history) in boot/runtime64.asm; QEMU-checked with monitor sendkey + xp 0xB8000. NEXT (primary): TempleOS release (immutable ISO node) vs private sandboxes (mutable, on the stick, survive restarts) via HDGL-SQL/genome.
 - gate6v: say/hear (layer8_rf_modem/say.asm): sealed words over the rf link, sent twice + dedup (no ACK yet), `say key` shared secret (default = public link secret, stated). gate5.sh 6/6 incl. say same/other key. Josef wants: TempleOS comms (a face node its HolyC uses, carried over the lattice) and OUR OS SPUN UP INSIDE TEMPLE. Reliable next = ACK + resend (needs both cable directions).
+- gate6v real cable 2026-12-20: Windows QEMU -> H81 `say` ARRIVED ("[say] 0x58B8AEB5 #1: hello from Windows"). H81 -> Windows: heard (peak ~330, SNR 31-36 dB) but no good frame: 279-byte frames, no FEC. hear stops at first locked frame (second copy unused). Next for say: short frames (header+words+tag only), FEC, hear tries every copy, ACK+resend.
 
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
