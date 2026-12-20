@@ -77,3 +77,13 @@ many carriers, combined.
   one backend; never let a backend leak into the face or the doctrine.
 - Consequence: a face is portable between machines and over the fabric, because it
   holds no hardware state of its own.
+
+## Josef's earlier Temple pieces (temple4, Combined Substrate, 2026-07-11), read 2026-12-20
+- HDGLAgent.HC: self-mutating HolyC agent (ExePutS each tick, skills chosen by a
+  delta, PhiFold32 integrity chain; its lattice is F64 via Sqrt(5.0), unlike the
+  integer-only HDGLRing0.HC). KEEP: live self-mutation via ExePutS = the face's
+  native mutable surface.
+- PaneBus.HC: file bus /lattice/bus/{to,from}_bot fed by a Linux sidecar. DO NOT
+  reuse the bus (a mailbox; Josef ruled mailboxes out). The face's comm is its own
+  ring over our sound link / Omega nodes.
+- Neither compiled on real TempleOS yet.
