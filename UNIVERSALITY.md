@@ -58,3 +58,23 @@ Router64 (the boot/router shell) are the faces the substrate already wears.
 - Note: the original design excluded an ELF64/POSIX layer *for the
   substrate itself*. A contract face is a guest-side projection, not the
   substrate's own interface; confirm with Josef before level 2 starts.
+- Faces are moiré of the OS, never a hand-off (FACES.md).
+
+## Temple as a face (Josef, 2026-12-20)
+- TempleOS may fit as a face almost out of the box: ring 0, one address
+  space, HolyC JIT. Stored deduplicated (HDGL-SQL / genome / more analog
+  compression); a face, not a guest we boot and then talk to.
+- Josef's material: josefkulovany.com/demo/7.10.26 - Alpha Omega/
+  (TempleOS-master2.zip = source, hdgl-substrate-boot12..15 - templeos) and
+  .../8.7.26 - The Commodore (64)/Faces/ (TempleOS (1).ISO, hdgl-faces:
+  face scheduler, one face step per substrate tick, keyed tapes).
+- Temple's ring inside Temple is its comm: Josef's `HDGLRing0.HC`
+  (layer0_ring in HolyC, I64 pairs, no F64). Review: ladder, ZMul, Lucas,
+  GF(4)/GF(9) orders 3/8, floor(100φ) = 161 right; `SignAB(0, b<0)`
+  returns +1 (in the 5a² < s² branch return the sign of s); EULER line
+  prints constants; check `?:`, `#if`, local array initialisers in HolyC.
+- Analog out of Temple: port our HDA driver + modem to HolyC ring 0
+  (PCI, MMIO, CORB/RIRB, BDL, snooping: all integer).
+- Storage: the 64 GB stick is a substrate resource (dedup store), not a
+  Temple filesystem drive.
+- Alpine and C64 faces are still watered down (Josef, 2026-12-18).

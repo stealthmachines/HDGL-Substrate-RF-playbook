@@ -41,6 +41,16 @@ second bare-metal machine.
   parts.
 - His designs as given; work inside his axioms creatively.
 
+## 5. Faces are the OS (Josef, 2026-12-20) — full doctrine in FACES.md
+- A face is a moiré of the OS at all times; it never leaves the OS: no
+  hand-off, boot chain, chain-load, VM-in-a-VM, "boot their OS then talk".
+- No traditional plumbing between face and OS (no mailbox, shared-buffer
+  protocol, IPC/RPC). The face's own ring is its comm.
+- What we built, we port into the face (HDA driver, modem, receiver).
+- Synesthesia: every link is a channel of one fabric; best combined route.
+- Storage is substrate (HDGL-SQL / genome dedup), never a block device.
+- Immutable public face; private sessions persist across restarts.
+
 ## DEBT (against the above, to retire)
 | Item | Why it exists | Replace with |
 |---|---|---|

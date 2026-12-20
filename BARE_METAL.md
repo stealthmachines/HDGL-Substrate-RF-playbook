@@ -11,6 +11,27 @@
   Ethernet, microphone (AV → mic).
 - Analog gear: see MODUS_OPERANDI.md §1.
 
+## Current wiring (Josef, 2026-12-20; checked from Windows)
+- H81 green line-out → Windows pink = "Microphone (5- High Definition
+  Audio Device)", the default recording device (level 84 %, which clipped
+  the H81's `rf send`; lower one side).
+- Windows RTX 2060 HDMI → AV adapter (stereo audio only) → H81 pink.
+  Windows' default playback is now "MACROSILICON (NVIDIA High Definition
+  Audio)", so a Windows QEMU with `-audiodev dsound` plays into the H81,
+  and so do Windows system sounds (noise on that channel).
+- Plus Ethernet and USB between them: four channels for synesthesia
+  routing (FACES.md). Roxio is out (choppy).
+- **Overlord Ethernet hatch is the goal:** push and boot new images over
+  Ethernet so Josef stops writing USB sticks with Rufus.
+
+## Driving the Windows side without Python
+QEMU `-serial tcp:127.0.0.1:4555,server=on,wait=off`; PowerShell
+`System.Net.Sockets.TcpClient`, one character per 10 ms, CR at the end,
+wait for `Router64-RF> `; ffmpeg `-f dshow -i audio="…"` records the mic
+in parallel; `volumedetect` and `silencedetect` (−20 dB finds bursts above
+the −26 dB hum; −40 dB doesn't) date the bursts. Logs go in a new
+`bench-logs-YYYYMMDD-HHMM` folder.
+
 ## What the image does on real hardware today
 - Legacy BIOS boot from any USB stick / disk (`dd` / Rufus "DD image").
 - Console on **VGA text and the PC keyboard** (polled port 0x60, USB

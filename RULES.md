@@ -11,6 +11,11 @@ Python).
   when you learn a rule, a trap or a better way, write it here in the same
   session. Commits stay authored and committed as Josef (rule 9); he does
   not want any AI shown as a GitHub contributor.
+- Josef (2026-12-20): **the playbook is the worker's own scratchpad and
+  memory; upkeep is the worker's job, every turn** (DRIFT_CHECK.md).
+  Canonical copy: project storage mirror (DRIFT_CHECK.md). Don't hand the
+  playbook back to Josef to publish as a chore. Only one copy is written
+  (the Windows bench never commits playbook changes).
 
 ## Source and design
 1. **Build from his material only.** His GitHub repos (stealthmachines/*,
