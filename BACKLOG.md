@@ -58,6 +58,7 @@
 - gate6l on H81 WORKS: `moire templeos` returned after 4,899,008 exits, face at 40:1224E spinning on CMOS UIP (ports 0x70/0x71). gate6m = CMOS node. No VT-x in this container (no /dev/kvm) and QEMU TCG has no nested VMX: TempleOS face can only be tested on the H81. Plain QEMU boot of the ISO + `xp` at the face RIP shows what it is doing.
 - gate6m on H81: CMOS ok; next stop EPT at 0xFEE000F0 (APIC SVR) at 40:1FC48, PIT ports 0x43/0x40 touched. gate6o = face-owned APIC/IO-APIC pages + face-time PIT. Leaks still: RDTSC, CPUID identity, dedicated 512 MB.
 - gate6o on H81 2026-12-20: FIRST TempleOS TEXT "TempleOS V5.030 12/12/17 22:36:47" written by TempleOS inside the face; both runs in one boot, ~4 s each. Stop: EPT 0xFED00000 (HPET) at 40:310F1. gate6p = face HPET page, counter advances per lattice tick.
+- gate6p on H81: HPET ok; TempleOS kernel ran: "Enable IRQ's", probed IDE 1F0/170 (Nope), CD port prompt; #GP 40:10391 = FifoU8Ins from all-ones keyboard. gate6q = face_nodes.asm: ATAPI CD on 0x170 from the ISO node, kbd controller, PICs. Next: face timer interrupts (TempleOS scheduler needs IRQ0 / APIC timer injected in face time), keyboard keys from the substrate, VGA screen node.
 
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
