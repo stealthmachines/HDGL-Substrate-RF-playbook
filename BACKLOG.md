@@ -62,6 +62,7 @@
 - 2026-12-20 gate6q on H81: TempleOS BOOTED TO ITS DESKTOP inside the face: "0170 ATAPI Started Found", T: = its ISO (REDSEA), B: RAM, Home "T:/Home", MultiCore Start (single core), window manager (MENU bar, Term window) drawn in text mode at 3000 ticks, no fault, 0 machine interrupts, runs return in seconds. Next: face survives between commands (resume), keys from the substrate (hatch/shell -> kbd node), VGA 640x480 screen node, then seal RDTSC/CPUID, node table per fabric.
 - gate6r (OS 71a1191): face kept between commands (VMCLEAR/resume), `moire templeos [ticks|new|screen|type <text>]`, face-time IRQ0 per tick + keys via its PIC, faults reflected to its IDT in 64-bit. Untested on H81 yet.
 - gate6s on H81: TempleOS ANSWERS OUR KEYBOARD ("Install onto hard drive? NO", then "Take Tour(y or n)?"); clock runs, 1 interrupt per tick, CPU idle 1%.
+- gate6t on H81: face screen in place (top 23 rows), one status line per command; Josef asked for photo. gate6u: console basics (PgUp/PgDn scrollback at 0x0CD0000, arrow history 0x0CDB000, reboot/halt/cls/history) in boot/runtime64.asm; QEMU-checked with monitor sendkey + xp 0xB8000. NEXT (primary): TempleOS release (immutable ISO node) vs private sandboxes (mutable, on the stick, survive restarts) via HDGL-SQL/genome.
 
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
