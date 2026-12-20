@@ -1,0 +1,31 @@
+# Backlog and state (update every turn)
+
+## State, 2026-12-20
+- OS versions delivered: gate1..gate5e, gate6a (gate6a's `temple` hand-off
+  rejected by Josef; removed in the next version).
+- H81 bare metal: boots from USB (Rufus), VGA + PS/2 console, Intel HDA
+  (ALC662) plays with 0 underruns; own ring check bit-exact (SNR 120 dB).
+- Real cable H81 → Windows: signal arrives (clips at 84 %); QEMU-on-Windows
+  guest got it ~40 dB down; no frame decoded there yet.
+- `rf send n line [mic]`: one machine plays + records itself (QEMU proven;
+  H81 untested).
+- Store: HDGL-SQL needs a legacy IDE disk; on the USB-booted H81 nothing is
+  stored.
+
+## Order of work (Josef's priorities as stated)
+1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
+   to 64-bit asm, raw EtherType 0x88B5, his opcodes; stage a new payload in
+   RAM and run it without re-flashing; sealed with his key; build switch to
+   remove for the immutable close-up). Ends Rufus round-trips.
+2. **TempleOS as a true face**: runs alongside the substrate, never leaving
+   it (candidate: substrate keeps its ticks on one core, TempleOS's kernel —
+   public domain source in his archive, TempleOS-master2.zip — on the others,
+   same address space, its block device served by the substrate's store;
+   TempleOS's own ring (HDGLRing0.HC, fixed) is its comm, speaking the
+   ladder modem ported to HolyC with an HDA driver ported to HolyC).
+3. **Synesthesia transport**: one frame, many carriers (3.5 mm both ways,
+   HDMI audio → AV, Ethernet, USB, video), combined / best route.
+4. **USB stick as substrate resource**: USB mass-storage driver in the OS;
+   HDGL-SQL / genome records deduplicated → immutable shared face images,
+   keyed private sessions surviving restarts.
+5. Full-expressiveness C64 / Alpine faces (UNIVERSALITY.md).

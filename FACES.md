@@ -1,0 +1,55 @@
+# Faces (doctrine, Josef 2026-12-20: read before touching any face)
+
+**A face is a moiré of the OS at all times.** The face and the substrate are
+inexorably linked: the face never leaves the OS, and the OS never leaves the
+face. There is **no hand-off**, ever.
+
+## What a face is NOT (each of these is a dogmatic reversion; don't build it)
+- **A boot chain dressed up as a face.** Dropping to real mode, INT 18h /
+  INT 19h, chain-loading a boot sector, "summoning" an OS that then owns the
+  machine. (Done once in gate6a `temple`, 2026-12-20; Josef rejected it the
+  same day; removed in the next commit. gate6a stays as a delivered version,
+  never extended.)
+- **A mailbox / shared-memory drop** as the face's communication. Memory
+  addresses with tags (">MAP" at 0x50000) are traditional plumbing. At most
+  a stepping stone that must be named as such and scheduled for removal.
+- **A CPU emulator** running the original's machine code instruction by
+  instruction (from the start: faces are projections).
+- **Watered-down look-alikes**: Josef (2026-12-18): today's C64 and Alpine
+  faces lack the originals' full expressiveness. Full expressiveness is the
+  target (UNIVERSALITY.md), reached by projection, not by emulation.
+
+## What a face IS
+- A projection of the one substrate state, alive every tick (the face
+  scheduler in Josef's hdgl-faces: one face step per substrate tick,
+  interleaved, never a separate process).
+- **Private per moiré**: each face's state is keyed by its own lattice
+  coordinate (hdgl-faces: privacy token = phi_fold(settle_genome ^
+  session_coord ^ face_id)); a face can't read another's tape.
+- **Its own ring is its comm.** A face's link to the world is a ring inside
+  the face (e.g. Josef's HDGLRing0.HC, Z[φ] exact pairs, in TempleOS)
+  speaking the same analog language as the host's ring: the octave-ladder
+  tones (Layer 8), over whatever route exists (see Synesthesia below).
+  The modem is ours and portable: port it (and the HDA/AC'97 driver) into
+  the face's own language (HolyC for TempleOS) rather than declaring "the
+  face has no sound driver".
+- **Storage is the substrate's, deduplicated**: a face's disk is HDGL-SQL /
+  genome records, deduplicated, giving a compact, universally reachable,
+  **immutable** shared face image; each user's **private session** survives
+  restarts as its own keyed records on top. The 64 GB USB stick is a
+  resource of the substrate (never a traditional filesystem mount for the
+  face).
+
+## Synesthesia
+Josef: "synesthesia demonstrates amenability to interfacing across literally
+anything." Every physical route is a channel for the same ladder signal:
+stereo 3.5 mm (both directions), HDMI audio → AV, Ethernet, USB, video (AV /
+RF modulator). The link layer always finds the best combined route, or a
+route of its own. Design transport as route-agnostic: one frame format,
+many carriers, combined.
+
+## Bench routes (2026-12-20)
+- H81 green (line-out) → Windows pink (mic)
+- Windows RTX 2060 HDMI audio → HDMI-to-AV (stereo) → H81 pink (mic)
+- Ethernet: H81 RTL8168 (3:0.0) ↔ Windows "Ethernet 8" (Realtek)
+- USB: H81 ↔ Windows

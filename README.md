@@ -1,5 +1,8 @@
 # HDGL-Substrate-RF playbook
 
+**Start every turn with DRIFT_CHECK.md** (the worker's own scratchpad), then FACES.md before any face work, BACKLOG.md for the current order of work.
+
+
 How HDGL-Substrate-RF (the bare-metal HDGL OS: Router64 boot chain, layers
 0–8, soundcard modem, HDGL-SQL store) was built, written down so the next
 worker, human or AI, can continue it without re-deriving anything or
