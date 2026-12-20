@@ -87,3 +87,11 @@ many carriers, combined.
   reuse the bus (a mailbox; Josef ruled mailboxes out). The face's comm is its own
   ring over our sound link / Omega nodes.
 - Neither compiled on real TempleOS yet.
+
+## Memory is a shared gear, never dedicated (Josef 2026-12-20)
+"dedicated RAM isn't the proper abstraction. Think of 512MB as a shared gear on our
+lattice - unlike a virtualization ... there is no dedicated RAM, and the same 512MB
+of RAM is moire'd across the lattice." gate6h's carve-out (512 MB at 0x10000000,
+EPT 1:1) is a stepping stone only. To do (when he says go): one shared region
+moire'd across the lattice for all faces and the substrate; each face's view is a
+phase/offset of the same gear, not its own slice.
