@@ -14,6 +14,10 @@
 - gate6b: Overlord hatch in the OS (layer9_overlord). Josef flashes it once
   with Rufus, then updates with remote_control.py install_image_to_disk
   (STAGE_BUF_ADDR = 0x10000). Unsealed so far.
+- gate6b on H81 (2026-12-20): hatch opened at boot, ping() got no reply (Windows saw
+  no frame from the H81 at all; Ethernet 8 link up 100 Mbps). gate6c (e8511cc):
+  keyboard drain + key-press-only close, idle RX refresh, no-snoop off + clflush,
+  on-screen frame/link report. Next: his gate6c boot + ping; read the screen lines.
 
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported

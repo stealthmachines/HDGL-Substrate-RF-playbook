@@ -32,7 +32,9 @@ Same for the OS: `.../git/HDGL-Substrate-RF.git`.
   sticks with Rufus: push new payloads over Ethernet, sealed with his key,
   removable for the immutable close-up. (Promised 2026-12-18; BUILT in
   gate6b 2026-12-20, BIOS disk path proven in QEMU; network side awaits the
-  H81; NOT yet sealed with his key — next.)
+  H81; NOT yet sealed with his key — next. First H81 try of gate6b: no
+  ping reply, `overlord` would not re-open; gate6c fixes both candidates
+  and shows frame/link state on screen — awaiting his gate6c boot.)
 - TempleOS as a true face (no hand-off), its own ring as its comm.
 - Synesthesia: route-agnostic transport over every bench route.
 - USB stick as substrate resource: deduplicated immutable face image +

@@ -46,3 +46,5 @@
 | 64-bit `lgdt` loaded a garbage base | gdtr written with a 4-byte base; long mode reads 8 | `dq` base in any GDTR used from 64-bit code |
 | `overlord disk` reported a mismatch on identical data | the shared disk routine clobbered rbx/r12/r13 of its caller | save callee-saved registers in every wrapper |
 | Overlord v19's staging buffer 0x40000-0x7FFFF overlaps our payload (0x60000) | different memory maps | stage at 0x10000-0x4FFFF; host sets STAGE_BUF_ADDR = 0x10000 |
+| gate6b hatch closed the instant `overlord` was typed | Enter's release code (0x9C) still sat in the 8042; the loop closed on any byte | drain the 8042/COM on entry; close only on a make code; drop mouse bytes, prefixes, releases |
+| gate6b hatch on H81: ping got no reply, Windows saw nothing from the H81 | port left out round 19's idle RX refresh; DMA coherency unverified on Intel PCH; no on-screen evidence | port every "round N fix" of a proven source; turn off PCIe no-snoop + clflush rings; always print what the NIC sees (frames, link, CR, RCR, descriptor) |
