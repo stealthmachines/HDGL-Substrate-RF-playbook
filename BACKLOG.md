@@ -27,6 +27,20 @@
   _read_block_pipelined (the hatch replies within the same millisecond). First cable run:
   H81 green -> Windows pink bursts arrive but CLIP at 0 dB; decode pending.
 
+## TempleOS true face: chosen mechanism (2026-12-20, proposed to Josef)
+- The substrate stays VMX root on the ONE core; TempleOS's original, unmodified code
+  runs in VMX non-root (unrestricted guest + EPT); the VMX preemption timer returns
+  the core to the substrate every lattice tick; the substrate steps its lattice, then
+  VMRESUMEs. The face never owns the machine; no hand-off, no mailbox, not "beside".
+- Face I/O via exits the substrate answers: its disk = ISO/RedSea image held as a
+  deduplicated substrate resource (USB stick via our BIOS thunk / HDGL-SQL), private
+  session writes kept apart (immutable public face + private session layer); its
+  sound = our HDA/modem (port of ring + modem into HolyC as its comm).
+- Step 1 DONE gate6f: `vmx` probe. QEMU TCG has no VMX; test on the H81 only
+  (Bochs with VMX could be a local test bed later). Hang risk: a VMX bug needs a
+  local reset, the hatch can't recover a hung core.
+- gate6f also: capture watchdog (QEMU dsound 2nd listen hang).
+
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
    to 64-bit asm, raw EtherType 0x88B5, his opcodes; stage a new payload in
