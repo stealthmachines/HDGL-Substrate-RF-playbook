@@ -34,7 +34,9 @@ Same for the OS: `.../git/HDGL-Substrate-RF.git`.
   gate6b 2026-12-20, BIOS disk path proven in QEMU; network side awaits the
   H81; NOT yet sealed with his key — next. First H81 try of gate6b: no
   ping reply, `overlord` would not re-open; gate6c fixes both candidates
-  and shows frame/link state on screen — awaiting his gate6c boot.)
+  and shows frame/link state on screen. DONE 2026-12-20 with gate6d:
+  install over Ethernet 8 (1 MB in 4 s, verified, remote reboot, back in 30 s).
+  Still owed: SEAL with his key.)
 - TempleOS as a true face (no hand-off), its own ring as its comm.
 - Synesthesia: route-agnostic transport over every bench route.
 - USB stick as substrate resource: deduplicated immutable face image +

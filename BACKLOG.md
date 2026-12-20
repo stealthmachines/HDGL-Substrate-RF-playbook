@@ -19,6 +19,13 @@
   keyboard drain + key-press-only close, idle RX refresh, no-snoop off + clflush,
   on-screen frame/link report. gate6c on H81: RX works (frame 1 = Windows IPv4) then deaf.
   gate6d: 8-descriptor RX ring, IMR 0, ISR ack. Next: his gate6d boot + ping.
+- 2026-12-20 gate6d on H81 WORKS: ping, PCI, BIOS disk params (64 GB stick, drive 0x80),
+  remote shell (`audio`, `rf cal`, `rf send 1`), install over Ethernet 1 MB in 4 s + full
+  verify + remote reboot, hatch back 30 s later. No more Rufus. Josef handed Ethernet 8 and
+  both stereo cables to Claude ("YOU DRIVE"). Windows is driven by the Remote Control
+  session; its in-memory fix: open AsyncSniffer BEFORE sendp in _send_and_wait and
+  _read_block_pipelined (the hatch replies within the same millisecond). First cable run:
+  H81 green -> Windows pink bursts arrive but CLIP at 0 dB; decode pending.
 
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
