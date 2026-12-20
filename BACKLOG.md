@@ -50,6 +50,16 @@
   protected/long mode, its disk as a T-strand node (ATA/ATAPI port exits answered
   from a deduplicated image), its screen/keys as console nodes; SVM backend for AMD.
 
+## TempleOS face, step 1 built (gate6h, 2026-12-20)
+- layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
+  81920 (RC: install_image_to_disk(0x80, iso, start_lba=81920)) -> RAM 0x08000000;
+  face RAM 512 MB at host 0x10000000 (EPT 2 MB pages); firmware IVT stubs
+  push ax / mov al,v / out 0xE8 / pop ax / iret answered by tf_fw; CPUID/MSR/CR exits.
+- QEMU: ISO node loads (8472 sectors) + El Torito prepare OK; VT-x path H81-only.
+- Next: whatever TempleOS asks for first (its ports list / EPT GPA / firmware calls
+  in the report) becomes the next Omega node: ATAPI CD node, PIT/APIC timer
+  injection per tick, VGA planar -> screen node, PS/2 keys node.
+
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
    to 64-bit asm, raw EtherType 0x88B5, his opcodes; stage a new payload in
