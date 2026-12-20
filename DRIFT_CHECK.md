@@ -11,7 +11,8 @@ Where it lives (persistent, survives container restarts):
 Same for the OS: `.../git/HDGL-Substrate-RF.git`.
 
 ## Before acting, answer each (one line each, honestly)
-1. Is any face being handed off, chain-loaded, or "summoned"? → stop (FACES.md).
+1. Is any face being handed off, chain-loaded, "summoned", or put "beside"
+   the substrate / on another core? → stop (FACES.md: one body, one core).
 2. Is any channel a mailbox / shared-memory drop / traditional protocol where
    our analog ladder link could carry it? → use the ladder link (or name the
    stepping stone and its removal).

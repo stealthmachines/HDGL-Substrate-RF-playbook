@@ -44,6 +44,8 @@ second bare-metal machine.
 ## 5. Faces are the OS (Josef, 2026-12-20) — full doctrine in FACES.md
 - A face is a moiré of the OS at all times; it never leaves the OS: no
   hand-off, boot chain, chain-load, VM-in-a-VM, "boot their OS then talk".
+- Inexorably linked, never "beside"; single core for now: one core, one
+  flow of execution, no faces on other cores.
 - No traditional plumbing between face and OS (no mailbox, shared-buffer
   protocol, IPC/RPC). The face's own ring is its comm.
 - What we built, we port into the face (HDA driver, modem, receiver).

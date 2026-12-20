@@ -17,10 +17,11 @@
    to 64-bit asm, raw EtherType 0x88B5, his opcodes; stage a new payload in
    RAM and run it without re-flashing; sealed with his key; build switch to
    remove for the immutable close-up). Ends Rufus round-trips.
-2. **TempleOS as a true face**: runs alongside the substrate, never leaving
-   it (candidate: substrate keeps its ticks on one core, TempleOS's kernel —
-   public domain source in his archive, TempleOS-master2.zip — on the others,
-   same address space, its block device served by the substrate's store;
+2. **TempleOS as a true face**: inexorably linked, single core (no second
+   core, nothing "beside"): a moiré of the substrate on the same core and
+   the same flow of execution, as hdgl-faces' scheduler does (one face step
+   per substrate tick). TempleOS source (public domain) is in his archive,
+   TempleOS-master2.zip; its storage is the substrate's deduplicated store;
    TempleOS's own ring (HDGLRing0.HC, fixed) is its comm, speaking the
    ladder modem ported to HolyC with an HDA driver ported to HolyC).
 3. **Synesthesia transport**: one frame, many carriers (3.5 mm both ways,

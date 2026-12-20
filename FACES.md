@@ -4,6 +4,14 @@
 inexorably linked: the face never leaves the OS, and the OS never leaves the
 face. There is **no hand-off**, ever.
 
+- **Inexorably linked, never beside** (Josef 2026-12-20: "how could a face
+  depart from a body? It could not."). Never describe or design the
+  substrate as running beside, alongside, under, or behind a face.
+- **Single core, for now** (Josef 2026-12-20): face and substrate share one
+  core and one flow of execution. No face on a second core, no AP wake for
+  faces. (Worker proposed "substrate on a second core beside TempleOS";
+  rejected.)
+
 ## What a face is NOT (each of these is a dogmatic reversion; don't build it)
 - **A boot chain dressed up as a face.** Dropping to real mode, INT 18h /
   INT 19h, chain-loading a boot sector, "summoning" an OS that then owns the
