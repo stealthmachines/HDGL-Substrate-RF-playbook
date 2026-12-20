@@ -64,3 +64,4 @@
 | Josef: downloads land in his `archive` folder, not Downloads | | tell him/RC "archive" |
 | gate6n install froze on first BIOS write right after a face run that ended on an EPT stop (gate6m, APIC touch) | firmware path after any face run is still not trustworthy | RC reboots over the cable before every install; faces never use firmware disk after a run (ISO kept in RAM) |
 | `make NO_OVERLORD=1` writes the same build/ files | a later plain `make` may say "nothing to do" and leave the wrong variant | touch substrate.asm (or check `strings build/substrate.bin`) before packaging |
+| gate6r: TempleOS desktop reached ("Install onto hard drive (y or n)?") but no interrupts after 607, clock frozen, keys unread | its idle is `sti; hlt`: the HLT exit leaves "blocking by STI" set, so injection waited for a window that never opened | gate6s: clear the STI shadow on HLT exits (HLT completing ends it) |
