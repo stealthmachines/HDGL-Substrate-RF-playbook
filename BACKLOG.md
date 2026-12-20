@@ -27,7 +27,7 @@
   _read_block_pipelined (the hatch replies within the same millisecond). First cable run:
   H81 green -> Windows pink bursts arrive but CLIP at 0 dB; decode pending.
 
-## TempleOS true face: chosen mechanism (2026-12-20, proposed to Josef)
+## TempleOS true face: chosen mechanism (2026-12-20; REVISED same day after Josef's hardware-agnostic reminder: VT-x is only one backend of face_step, see FACES.md)
 - The substrate stays VMX root on the ONE core; TempleOS's original, unmodified code
   runs in VMX non-root (unrestricted guest + EPT); the VMX preemption timer returns
   the core to the substrate every lattice tick; the substrate steps its lattice, then

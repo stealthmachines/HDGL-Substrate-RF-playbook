@@ -61,3 +61,19 @@ many carriers, combined.
 - Windows RTX 2060 HDMI audio → HDMI-to-AV (stereo) → H81 pink (mic)
 - Ethernet: H81 RTL8168 (3:0.0) ↔ Windows "Ethernet 8" (Realtek)
 - USB: H81 ↔ Windows
+
+## Hardware agnostic (Josef 2026-12-20: "our substrate is supposed to be hardware agnostic and even abstractify hardware", see HDGL-fabric)
+- The substrate already sees the machine as an Omega graph (boot census: every PCI
+  device an Omega node, type -> DNA base A CPU/runtime, C mem, G io, T storage;
+  genome and config derive from it; drivers come in families with fallbacks, e.g.
+  fabric hdgl_nic.asm e1000 + RTL8168).
+- A face NEVER sees real hardware. It sees Omega nodes the substrate presents: its
+  disk is a T-strand (HDGL-SQL / genome, deduplicated, immutable + private session),
+  its sound/comm is our modem, its screen/keys are the substrate's console node.
+- Stepping a face's original CPU code is ONE contract: face_step(face, tick budget)
+  -> returns with the I/O it asked for, answered from the Omega graph. Backends are
+  interchangeable accelerators of that contract: Intel VT-x, AMD SVM, and a portable
+  interpreter (the hardware-agnostic reference; slow). Never write face code against
+  one backend; never let a backend leak into the face or the doctrine.
+- Consequence: a face is portable between machines and over the fabric, because it
+  holds no hardware state of its own.

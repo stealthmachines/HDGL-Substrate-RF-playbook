@@ -26,6 +26,8 @@ Same for the OS: `.../git/HDGL-Substrate-RF.git`.
    (Rufus re-flashing → Overlord hatch)?
 9. Versions never overwrite: new name, own folder/branch/tag.
 10. Did I update BACKLOG.md and LESSONS.md this turn?
+11. Is it hardware agnostic? Does anything tie the design (not just one driver/backend)
+    to one vendor's CPU or chip, or let a face touch real hardware? (FACES.md, HDGL-fabric)
 
 ## Promises outstanding (don't let these fall off)
 - Overlord Ethernet hatch inside the OS, so Josef stops re-flashing USB
