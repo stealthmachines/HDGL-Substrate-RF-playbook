@@ -63,3 +63,4 @@
 | 2nd `moire templeos` in one boot froze in the BIOS ISO re-read after a 4.9M-exit face run | firmware disk path after a long VT-x session still unreliable (cause not pinned; FPU state shared with the face was one leak) | gate6n: ISO node read once per boot, face x87/SSE swapped per share. Avoid firmware calls after a face run; reboot over the cable between experiments |
 | Josef: downloads land in his `archive` folder, not Downloads | | tell him/RC "archive" |
 | gate6n install froze on first BIOS write right after a face run that ended on an EPT stop (gate6m, APIC touch) | firmware path after any face run is still not trustworthy | RC reboots over the cable before every install; faces never use firmware disk after a run (ISO kept in RAM) |
+| `make NO_OVERLORD=1` writes the same build/ files | a later plain `make` may say "nothing to do" and leave the wrong variant | touch substrate.asm (or check `strings build/substrate.bin`) before packaging |

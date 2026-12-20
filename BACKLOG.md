@@ -60,6 +60,7 @@
 - gate6o on H81 2026-12-20: FIRST TempleOS TEXT "TempleOS V5.030 12/12/17 22:36:47" written by TempleOS inside the face; both runs in one boot, ~4 s each. Stop: EPT 0xFED00000 (HPET) at 40:310F1. gate6p = face HPET page, counter advances per lattice tick.
 - gate6p on H81: HPET ok; TempleOS kernel ran: "Enable IRQ's", probed IDE 1F0/170 (Nope), CD port prompt; #GP 40:10391 = FifoU8Ins from all-ones keyboard. gate6q = face_nodes.asm: ATAPI CD on 0x170 from the ISO node, kbd controller, PICs. Next: face timer interrupts (TempleOS scheduler needs IRQ0 / APIC timer injected in face time), keyboard keys from the substrate, VGA screen node.
 - 2026-12-20 gate6q on H81: TempleOS BOOTED TO ITS DESKTOP inside the face: "0170 ATAPI Started Found", T: = its ISO (REDSEA), B: RAM, Home "T:/Home", MultiCore Start (single core), window manager (MENU bar, Term window) drawn in text mode at 3000 ticks, no fault, 0 machine interrupts, runs return in seconds. Next: face survives between commands (resume), keys from the substrate (hatch/shell -> kbd node), VGA 640x480 screen node, then seal RDTSC/CPUID, node table per fabric.
+- gate6r (OS 71a1191): face kept between commands (VMCLEAR/resume), `moire templeos [ticks|new|screen|type <text>]`, face-time IRQ0 per tick + keys via its PIC, faults reflected to its IDT in 64-bit. Untested on H81 yet.
 
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
