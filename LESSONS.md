@@ -55,3 +55,4 @@
 | Bochs 2.7 rombios32 crashes (EIP = ASCII) with Haswell/Sandy Bridge models | emulator BIOS bug, not ours | don't sink time; test VMX backends on the H81 |
 | new .asm included after rf_shell.asm landed in .bss and crashed | the previous include ended in `section .bss` | every included file starts with `section .text` |
 | 64 KB buffer in payload .bss hung the metal build | payload bss runs past 0x80000 into EBDA/VGA | big metal buffers at fixed free RAM (0x0CB0000..), bss only for small state |
+| H81 hung on the first install BIOS disk write after `moire 8 vmx` (gate6g) | suspected: vx_open left its own GDT+TSS loaded (VM exit also sets GDTR limit 0xFFFF) and CR0.NE set when the Overlord thunk dropped to real mode | gate6i: vx_close restores GDT/CR0/CR4 exactly; ov_bios13 closes any open VT-x session first. A face session must leave no trace on the substrate |

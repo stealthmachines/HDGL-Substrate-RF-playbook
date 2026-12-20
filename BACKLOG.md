@@ -50,6 +50,9 @@
   protected/long mode, its disk as a T-strand node (ATA/ATAPI port exits answered
   from a deduplicated image), its screen/keys as console nodes; SVM backend for AMD.
 
+## H81 recovery (2026-12-20)
+- gate6g H81 froze on the gate6h install (first DISK_WRITE, LBA 0). Josef asked to press reset; Rufus gate6h if the stick no longer boots. gate6i (OS 537ef75) = the fix above; ship gate6i instead of gate6h next.
+
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
   81920 (RC: install_image_to_disk(0x80, iso, start_lba=81920)) -> RAM 0x08000000;
