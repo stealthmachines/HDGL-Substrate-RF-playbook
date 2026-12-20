@@ -94,3 +94,10 @@
    HDGL-SQL / genome records deduplicated → immutable shared face images,
    keyed private sessions surviving restarts.
 5. Full-expressiveness C64 / Alpine faces (UNIVERSALITY.md).
+
+## after gate6x (2026-12-20)
+- Bench gate6x on the H81 + Windows QEMU: waterfall say both ways, tunnel zchg:// and hdgl:// both ways, then compare with tones.
+- Waterfall: per-tone quality from the reference symbol (drop dead tones), longer frames, ACK + resend.
+- TempleOS release: ISO as a GitHub release asset; pin its phimix fingerprint in the repo; face checks it when the ISO node is read (immutable release).
+- Our OS inside TempleOS (HolyC launcher loads the flat-64 payload; comms via the face's lattice port -> outer substrate -> analog link); the inner OS owns a writable sandbox store on the stick, survives `moire templeos new`.
+- All nodes contribute 100% of their resources to the lattice, abstracted per fabric/zero/golden-dome/router64 (shared gear memory, one node table). Faces stay moirés of the lattice.

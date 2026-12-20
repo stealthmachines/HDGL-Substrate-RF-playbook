@@ -65,3 +65,12 @@
 | gate6n install froze on first BIOS write right after a face run that ended on an EPT stop (gate6m, APIC touch) | firmware path after any face run is still not trustworthy | RC reboots over the cable before every install; faces never use firmware disk after a run (ISO kept in RAM) |
 | `make NO_OVERLORD=1` writes the same build/ files | a later plain `make` may say "nothing to do" and leave the wrong variant | touch substrate.asm (or check `strings build/substrate.bin`) before packaging |
 | gate6r: TempleOS desktop reached ("Install onto hard drive (y or n)?") but no interrupts after 607, clock frozen, keys unread | its idle is `sti; hlt`: the HLT exit leaves "blocking by STI" set, so injection waited for a window that never opened | gate6s: clear the STI shadow on HLT exits (HLT completing ends it) |
+
+## gate6w/6x (2026-12-20)
+- Payload grew past 64 KB: SUB_SECTORS 128 -> 192. runtime64.bin must rebuild when SUB_SECTORS changes (Makefile is now its prerequisite); a stale runtime loads only part of the payload and the shell prints garbage strings.
+- No POPCNT/LZCNT/BMI in substrate code: QEMU's default CPU has none and an #UD with no IDT is a silent hang.
+- `mov qword [mem], imm64` does not exist: load a register first.
+- `[rel X + reg]` is invalid: lea, then add.
+- QEMU HDA: a machine that has played and then records on its own (no output running) hears silence; duplex (play+record) works, and the H81 hears after saying. Two-QEMU tunnel test is skipped (GATE5_TUNNEL=1 to try); prove the round trip on the bench.
+- Shared rf_noise name existed (receiver noise peak, METAL): grep before naming.
+- Fractal atoms: in 16 log-energy frames only ~10 of 65 atoms are separable at |corr| < 0.8, so static uses 8 (3 bits). Josef prefers full-band "waterfall" (keyed random-phase tones = white noise to anyone without the key).
