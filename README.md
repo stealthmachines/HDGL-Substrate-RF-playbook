@@ -1,6 +1,6 @@
 # HDGL-Substrate-RF playbook
 
-**Start every turn with DRIFT_CHECK.md** (the worker's own scratchpad), then FACES.md before any face work, BACKLOG.md for the current order of work.
+**Start every turn with FAMILY.md (which version of each family repo), DRIFT_CHECK.md** (the worker's own scratchpad), then FACES.md before any face work, BACKLOG.md for the current order of work.
 
 
 How HDGL-Substrate-RF (the bare-metal HDGL OS: Router64 boot chain, layers
