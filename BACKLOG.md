@@ -41,6 +41,15 @@
   local reset, the hatch can't recover a hung core.
 - gate6f also: capture watchdog (QEMU dsound 2nd listen hang).
 
+## face_step built (gate6g, 2026-12-20)
+- layer6_face/face_step.asm: contract + portable stepper (real-mode subset) + demo
+  face; layer6_face/vmx_face.asm: VT-x backend. `moire [ticks] [vmx]`.
+- Stepper proven in QEMU (gates 1-5 pass). VT-x backend UNTESTED: only the H81
+  can run it (QEMU TCG/Bochs no). A VMX bug can hang the H81: needs Josef's reset.
+- Next: run `moire 8 vmx` on the H81; then grow the face body toward TempleOS:
+  protected/long mode, its disk as a T-strand node (ATA/ATAPI port exits answered
+  from a deduplicated image), its screen/keys as console nodes; SVM backend for AMD.
+
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
    to 64-bit asm, raw EtherType 0x88B5, his opcodes; stage a new payload in

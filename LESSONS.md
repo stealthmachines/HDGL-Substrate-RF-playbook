@@ -53,3 +53,5 @@
 | first real-cable frame: 3 bit errors at low level, bit-exact at 75% | thresholds assumed off≈0; a click before the frame ended the listen | per-tone midpoint thresholds; re-search after false starts; print per-tone dB + raw bytes and compare with the reference frame |
 | started a VT-x-only TempleOS face | reached for one vendor's mechanism as THE design | the substrate abstracts hardware (Omega graph, HDGL-fabric): one face_step contract, VT-x/SVM/interpreter as backends, face I/O only via Omega nodes |
 | Bochs 2.7 rombios32 crashes (EIP = ASCII) with Haswell/Sandy Bridge models | emulator BIOS bug, not ours | don't sink time; test VMX backends on the H81 |
+| new .asm included after rf_shell.asm landed in .bss and crashed | the previous include ended in `section .bss` | every included file starts with `section .text` |
+| 64 KB buffer in payload .bss hung the metal build | payload bss runs past 0x80000 into EBDA/VGA | big metal buffers at fixed free RAM (0x0CB0000..), bss only for small state |
