@@ -17,7 +17,8 @@
 - gate6b on H81 (2026-12-20): hatch opened at boot, ping() got no reply (Windows saw
   no frame from the H81 at all; Ethernet 8 link up 100 Mbps). gate6c (e8511cc):
   keyboard drain + key-press-only close, idle RX refresh, no-snoop off + clflush,
-  on-screen frame/link report. Next: his gate6c boot + ping; read the screen lines.
+  on-screen frame/link report. gate6c on H81: RX works (frame 1 = Windows IPv4) then deaf.
+  gate6d: 8-descriptor RX ring, IMR 0, ISR ack. Next: his gate6d boot + ping.
 
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
