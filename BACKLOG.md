@@ -54,6 +54,7 @@
 - gate6g H81 froze on the gate6h install (first DISK_WRITE, LBA 0). Josef asked to press reset; Rufus gate6h if the stick no longer boots. gate6i (OS 537ef75) = the fix above; ship gate6i instead of gate6h next.
 - 2026-12-20 gate6i on H81 (Josef Rufus-flashed): ISO written over Ethernet to LBA 81920 (67 s). `moire templeos 3000`: loader ran ("Loading TempleOS" + ~63 dots), reached long mode (CR0 0x80000031, EFER 0x500, CS:RIP 40:D650), then exit 2 triple fault after 193 exits; ports 0x92, 0x61; text screen empty (it draws VGA graphics). gate6j (OS e8072c1) = interrupts kept out + fault report + 0x92/0x61 nodes. Next nodes after the fault is known: PIT 0x40-43, PIC 0x20/0xA0 as the face's own, VGA 0x3C0-3DF -> screen node, LAPIC/HPET MMIO, ATAPI.
 - gate6j on H81: disk write after VT-x FIXED (`overlord disk` ok right after the face run). TempleOS loader clean, then #GP at 40:D650 = FS base MSR dropped. gate6k (OS 2b73eef) = face MSR state.
+- gate6k on H81: hung inside the face (share never ended). gate6l (OS see git log) = share bounded. Josef consolidated his Windows folder and lost some files 2026-12-20; mirrors here are the source of truth.
 
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
