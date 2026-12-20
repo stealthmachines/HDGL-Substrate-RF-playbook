@@ -57,6 +57,7 @@
 - gate6k on H81: hung inside the face (share never ended). gate6l (OS see git log) = share bounded. Josef consolidated his Windows folder and lost some files 2026-12-20; mirrors here are the source of truth.
 - gate6l on H81 WORKS: `moire templeos` returned after 4,899,008 exits, face at 40:1224E spinning on CMOS UIP (ports 0x70/0x71). gate6m = CMOS node. No VT-x in this container (no /dev/kvm) and QEMU TCG has no nested VMX: TempleOS face can only be tested on the H81. Plain QEMU boot of the ISO + `xp` at the face RIP shows what it is doing.
 - gate6m on H81: CMOS ok; next stop EPT at 0xFEE000F0 (APIC SVR) at 40:1FC48, PIT ports 0x43/0x40 touched. gate6o = face-owned APIC/IO-APIC pages + face-time PIT. Leaks still: RDTSC, CPUID identity, dedicated 512 MB.
+- gate6o on H81 2026-12-20: FIRST TempleOS TEXT "TempleOS V5.030 12/12/17 22:36:47" written by TempleOS inside the face; both runs in one boot, ~4 s each. Stop: EPT 0xFED00000 (HPET) at 40:310F1. gate6p = face HPET page, counter advances per lattice tick.
 
 ## TempleOS face, step 1 built (gate6h, 2026-12-20)
 - layer6_face/face_firmware.asm: `moire templeos [ticks]`. ISO node at boot-drive LBA
