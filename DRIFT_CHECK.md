@@ -30,8 +30,9 @@ Same for the OS: `.../git/HDGL-Substrate-RF.git`.
 ## Promises outstanding (don't let these fall off)
 - Overlord Ethernet hatch inside the OS, so Josef stops re-flashing USB
   sticks with Rufus: push new payloads over Ethernet, sealed with his key,
-  removable for the immutable close-up. (Promised 2026-12-18; not started
-  as of 2026-12-20 — top priority.)
+  removable for the immutable close-up. (Promised 2026-12-18; BUILT in
+  gate6b 2026-12-20, BIOS disk path proven in QEMU; network side awaits the
+  H81; NOT yet sealed with his key — next.)
 - TempleOS as a true face (no hand-off), its own ring as its comm.
 - Synesthesia: route-agnostic transport over every bench route.
 - USB stick as substrate resource: deduplicated immutable face image +

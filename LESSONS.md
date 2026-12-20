@@ -42,3 +42,7 @@
 | `temple` (gate6a) handed the machine to TempleOS via INT 18h with a 0x50000 "mailbox" | worker treated a face as a boot chain + shared-memory drop | FACES.md: a face never leaves the OS, no hand-off, no mailbox; its own ring is its comm. Removed from the OS in the next version |
 | Told Josef "TempleOS has no sound driver, so the cable link stays with our OS" | declared a limit we can remove ourselves | port our HDA driver + ladder modem into the face's language (HolyC) |
 | Promised the Overlord hatch on 2026-12-18, then drifted to other work | no persistent list of promises | DRIFT_CHECK.md "Promises outstanding", read every turn |
+| INT 13h AH=43h write from the long→real thunk returned an error | AL held garbage (AL = write flags: must be 0/1/2) | `xor ax, ax` before loading AH |
+| 64-bit `lgdt` loaded a garbage base | gdtr written with a 4-byte base; long mode reads 8 | `dq` base in any GDTR used from 64-bit code |
+| `overlord disk` reported a mismatch on identical data | the shared disk routine clobbered rbx/r12/r13 of its caller | save callee-saved registers in every wrapper |
+| Overlord v19's staging buffer 0x40000-0x7FFFF overlaps our payload (0x60000) | different memory maps | stage at 0x10000-0x4FFFF; host sets STAGE_BUF_ADDR = 0x10000 |

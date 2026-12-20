@@ -11,6 +11,9 @@
   H81 untested).
 - Store: HDGL-SQL needs a legacy IDE disk; on the USB-booted H81 nothing is
   stored.
+- gate6b: Overlord hatch in the OS (layer9_overlord). Josef flashes it once
+  with Rufus, then updates with remote_control.py install_image_to_disk
+  (STAGE_BUF_ADDR = 0x10000). Unsealed so far.
 
 ## Order of work (Josef's priorities as stated)
 1. **Overlord hatch in the OS** (Ethernet, RTL8168 from Overlord v19 ported
