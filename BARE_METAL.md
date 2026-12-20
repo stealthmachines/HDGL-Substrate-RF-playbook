@@ -81,3 +81,14 @@ the −26 dB hum; −40 dB doesn't) date the bursts. Logs go in a new
    Real noise, real attenuation, real SNR; thresholds from the preamble
    already adapt.
 4. UEFI path (from 1099) for boards without CSM.
+
+## Reference: test frame 1 off the air (gate6e, for comparing real-cable receptions)
+`rf send 1` sends 57 bytes; a clean receiver prints
+`[rx] ... bytes off the air: 5A5214240001000000000000000300601F5D5A4F5A5B5D140E5C5B40490E42414D450E464B424A020E485C4F434B0E1F15D5ADA09E4AAEA37A`
+(XOR a real reception against this: the flipped bits, 7 per symbol LSB first after
+8 preamble + 2 sync symbols, show which tone S0..S6 and which time the cable spoils).
+
+## Shipping a gate to the H81 (since 2026-12-20, no Rufus)
+The Remote Control session on Windows runs Josef's remote_control.py with
+STAGE_BUF_ADDR = 0x10000 and an AsyncSniffer opened BEFORE each send (in memory):
+install_image_to_disk(0x80, img[:2048*512]) -> verify -> reboot() -> ping (~95 s).
