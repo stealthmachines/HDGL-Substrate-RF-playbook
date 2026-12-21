@@ -8,6 +8,7 @@
 
 ## OPEN QUESTION JOSEF CARES MOST ABOUT: keyboard + mouse inside TempleOS
 - Honest state: NOT confirmed on the H81. History: 7a live passed no keys (queue bug) -> 7b two queues -> 7c/7e remote `type` still didn't reach Temple (kb_n stuck) -> 7e IRQ re-raise flooded the loader (stuck "Loading TempleOS") -> 7g throttle (every 32 ticks, only after Temple's PIC base >= 0x20) -> never benched since. H81 kbd+mouse are USB: relies on BIOS legacy 8042 emulation; if the mouse is dead -> USB HID (xHCI/EHCI) through the gate.
+- 03:31Z bench on gate7h: remote `moire templeos type n` WORKS ("Install...? NO", "Take Tour? NO", T:/Home>): the remote key path is fixed. `moire templeos live` running; Josef asked to type `Dir;` + move/click the mouse at the H81 (answer pending). RC installs 7k only after that answer. RC's own Windows-side notes: Deploy World Computer\bench-logs-20261220-1955\BENCH-HANDOFF.md.
 - QEMU has no VT-x here: the face only runs on the H81.
 - FIRST bench after the gap (RC): install 7k over Ethernet 8, reboot, `moire templeos new` (wait for desktop), then Josef types and moves the mouse at the H81; also remote `moire templeos type <text>`. Report: do keys appear in Temple, does the pointer move. Then `hw` (claims shows kbd(face...) while running; refused count), `sql open josef-sandbox`, `sql` from inside Temple.
 
