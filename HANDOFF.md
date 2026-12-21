@@ -1,3 +1,18 @@
+# HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
+
+# UPDATE 2026-12-21 18:45Z: gate8h built (first bench item of the new conversation)
+- Bench of 8g (RC 18:10-18:16Z): install OK, identity matched, slave fix works. TempleOS's installer wrote ~8,200 sectors to temple_c (they survived the reset: C: is now HALF-PARTITIONED), then the H81 went silent for 30 s inside the SECOND `moire templeos type y`, twice. The freeze took the RAM ATA trace with it.
+- Finding: `type` ALREADY stopped after 600 rounds. What held the core was ONE round: the in-loop write-out (td_flush) wrote the whole backlog (4096+ rows, each row ~1 KB hex; the store's hz_disk_put does read-modify-write per 512-byte sector = 2 firmware/USB I/Os per sector) with no OVTICK, so the hatch went unanswered. Not yet proven slow-vs-hung: the black box will say.
+- gate8h (commit 9232cd9 on branch gate8h, img sha256 c814d252...ae84, zip+bundle in Library):
+  - td_flush_n(ecx rows): a round writes at most TD_SLICE=512 rows (taken from the END of the waiting list), the rest stays with td_flushgo set for the next round; OVTICK between INSERT statements. td_flush (stop/save/name change) = td_flush_n in a loop. TF_TYPE_ROUNDS=600 named.
+  - Black box (face_disk.asm bb_*): last 256 events, 16 B each (what, x, n folded, a, b, t=TSC>>20). Events: boot, line (first word), round (every 64), flush (piece start), stmt (each INSERT: rows done, store sectors written), flushed (piece end), ata (cmd/LBA/sectors; sequential reads/writes fold into one line), end. Header counts the store's own sector reads/writes + last LBA (bb_sr/bb_sw in sv_read/sv_write).
+  - Kept in RAM at BB_RAM 0x36F00000 (not cleared at boot; previous box copied to 0x36F02000 at init) AND on the stick: 9 sectors at LBA 121760 or 121776 (slot = boot# & 1), written only with no face open (vx_on=0): line start, each piece (start, every 8 stmts, end), line end.
+  - `moire templeos disk last` = previous boot (RAM if the reset kept it, else stick); `moire templeos disk box` = this boot. `disk trace clear` fixed (+6 not +5).
+  - QEMU (WSL, -m 2048, 64 MB image): box after a write-out OK; previous boot from the stick after restart OK; from RAM after system_reset OK. Gates 1 23/23, 3 6/6, 4 13/13, gate 2 22/23 (face_ref link error: ph_k64 undefined in the standalone face_operator test; same on unchanged 8g = pre-existing). Identity without ISO ZRPHYLLO:04E53FE339629E0AE6A2631B9840C164.
+- NEXT bench (H81 was still silent at 18:40Z, Josef asked to press reset): install 8h (reboot first, first attempt fails as usual), identity, `moire templeos disk last` (8g has no box: expect "nothing kept"), `moire templeos new`, installer in short lines; if silent: reset, then `moire templeos disk last`. Probable next wall: the store is 8 strands × 4 MiB = 32 MiB (HZ_SPS 8192 sectors), a full TempleOS install as 1 KB hex rows won't fit; C: belongs in the block store (owed 4: dedup reaches C:).
+- Build on this PC: WSL Ubuntu-22.04 has nasm/make/qemu. Repo clones on Windows get CRLF (core.autocrlf=true): copy to ~/ in WSL and strip \r before `make gates` (sh scripts fail on CRLF). Commits normalize to LF.
+- After the bench: the whole machine as one fabric (FIRST JOB below), GPU included.
+
 # HANDOFF FOR THE NEW CONVERSATION (2026-12-21 18:05Z) — read this FIRST, then RULES, REALMS, FAMILY, PHYLLOTAXIS
 
 Josef 17:50Z: "you are consuming tokens at a rapid pace. We need to open a new conversation after preparing our readme's and playbook is ready for the transition after ensuring that our mutable rebootable work is complete and any other loose ends."
