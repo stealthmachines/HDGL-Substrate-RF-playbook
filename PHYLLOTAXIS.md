@@ -44,3 +44,15 @@ Also still owed (not superseded): UEFI + GOP, runtime loader and store module th
 - KJV world (Solomon's temple, whole Bible as places, time per the KJV) is on branch
   kjv-world-hold (66 books, 30663 verses, 190 places, QEMU-tested). Not shipped until Josef
   picks the MUD back up.
+
+## Built
+- gate8a (branch gate8a-phyllotaxis, OS 2371d91, img 78205e41...3f1e): phyllotaxis/core.asm
+  (ph_emerge, ph_mul, ph_div, all self-checked), [ph_k64] used in substrate chk_lattice,
+  face_operator (FACE_K gone), face_disk, rf_static x2, ladder_min. Still typed: store/hdgl_store.asm
+  (separate module binary) and layer4_flash/seeded_final.asm (not built). Sigma_Omega at boot
+  (after st_boot), `identity`, tunnel view hdgl://omega, `make identity [ISO=...]`,
+  tests/isofp.asm IMG ISO. Conventions (agreed with the Windows port): key = K_64 8 bytes LE;
+  ISO span = 33888 sectors zero-padded; no ISO on disk = boot area only (OS and tool agree).
+  gate7r + V5.03 = A9A43100E423AE0775F74C2CF15CF5E4 (two independent computations agree).
+  gate8a + V5.03 = 37B189CB372C1ADE84A836D7DE2A2E7E (QEMU boot print = make identity).
+  Gate 1 timeout 40 -> 75 s: the 1 MB identity read is slow only with 18 TCG guests on 4 cores.
