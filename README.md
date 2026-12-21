@@ -1,5 +1,7 @@
 # HDGL-Substrate-RF playbook
 
+> Before anything else: read HANDOFF.md (state at the 2026-12-21 usage gap).
+
 **Start every turn with FAMILY.md (which version of each family repo), DRIFT_CHECK.md** (the worker's own scratchpad), then FACES.md before any face work, BACKLOG.md for the current order of work.
 
 

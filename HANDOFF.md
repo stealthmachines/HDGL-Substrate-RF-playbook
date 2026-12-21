@@ -1,0 +1,29 @@
+# HANDOFF (2026-12-21 03:30Z, before Josef's usage gap) — read this FIRST
+
+## Where things stand
+- Latest: gate7k (OS 11a6b50, img sha f3984942...d17b). Zip+bundle in Library (/mnt/project-files/hdgl-substrate-rf/HDGL-Substrate-RF-gate7k.*).
+  gate7k = all hardware of the global lattice: layer3_lattice/hw_gate.asm. One census (phi_fold of CPUID 0/1/7, BIOS mem, every PCI function -> genome_fp, as graph-free fabric 6.26/compute) + one transform on Omega (a,b) for EVERY port/MMIO/firmware-disk/CPUID/RDTSC in the payload (HDA, AC'97, RTL8168 hatch, PIC, RTC, 8042 live, TempleOS port exits). Claims: `moire templeos` claims kbd for the face, Scroll Lock/stop releases; `hw claim|release kbd`. Commands `hw`, `genome hw`. NODE 48 / `genome omega` removed. QEMU gates 1/2 23/23, 3 6/6, 4 14/14. NOT yet on the H81.
+- gate7j = hatch hotfix (warm reset kept the old remote line in RAM: RC's remote `sql` re-ran an old `moire templeos new`). Included in 7k.
+- RISK: 7k routes the hatch NIC (RTL8168) MMIO through the gate; QEMU can't test the RTL8168. If the H81 hatch is dead after installing 7k: Josef Rufus-flashes gate7j (or 7h) and we look at overlord.asm's HW* lines.
+
+## OPEN QUESTION JOSEF CARES MOST ABOUT: keyboard + mouse inside TempleOS
+- Honest state: NOT confirmed on the H81. History: 7a live passed no keys (queue bug) -> 7b two queues -> 7c/7e remote `type` still didn't reach Temple (kb_n stuck) -> 7e IRQ re-raise flooded the loader (stuck "Loading TempleOS") -> 7g throttle (every 32 ticks, only after Temple's PIC base >= 0x20) -> never benched since. H81 kbd+mouse are USB: relies on BIOS legacy 8042 emulation; if the mouse is dead -> USB HID (xHCI/EHCI) through the gate.
+- QEMU has no VT-x here: the face only runs on the H81.
+- FIRST bench after the gap (RC): install 7k over Ethernet 8, reboot, `moire templeos new` (wait for desktop), then Josef types and moves the mouse at the H81; also remote `moire templeos type <text>`. Report: do keys appear in Temple, does the pointer move. Then `hw` (claims shows kbd(face...) while running; refused count), `sql open josef-sandbox`, `sql` from inside Temple.
+
+## Josef's direction (verbatim in RULES.md "ALL hardware is of the global lattice")
+- "hence why all hardware, bequeathed unformatted disk space inexorably of the global lattice, unless claimed by user (you may utilize the full of my usb stick!)"
+- Synesthesia / neurons (03:26Z): "this ties into why I kept mentioning synesthesia as with the readily interfaceable nature of neurons". Reason behind one transform: every device is a sense of the lattice; any channel (sound, Ethernet, USB, screen, disk) can carry any other because all are where T lands; a claim lends a sense its own channel for a while.
+
+## Next, in order
+1. H81 bench of 7k (above). Fix whatever kbd/mouse shows.
+2. Runtime (boot/runtime64.asm, router64 shell: COM1, PCI, ATA, 8042, VGA) and store module still touch hardware directly: move them through the gate (runtime runs before the payload: give the payload's gate a vector, or build the gate into the runtime).
+3. Lattice space on the stick: everything after the ISO (~LBA 115,808 .. 121,145,343) is bequeathed: lay out lattice store + Temple sandbox persistence (TempleOS ATA disk node backed by HDGL-SQL) there.
+4. Synesthesia routing: say/tunnel frames over any route (audio, Ethernet, video), one route standing in for another, through the gate.
+5. Claims by users for any range (ports, PCI BARs, disk LBA ranges), not only kbd.
+6. All cores (AP bring-up), then global. Shared 512 MB gear only on Josef's go.
+
+## Process reminders
+- Commits as Josef only, no Claude attribution. Never push GitHub; give commands: cd "$env:USERPROFILE\Downloads\Deploy World Computer\archive" first; only branch gateNN + tag release-gateNN; NEVER master/original.
+- Freeze = no ping 30 s -> tell Josef "press reset"/"flash" at once.
+- Push repo + playbook to mirrors every turn: /mnt/project-files/hdgl-substrate-rf/git/.
