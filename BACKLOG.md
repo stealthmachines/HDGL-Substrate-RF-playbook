@@ -101,3 +101,8 @@
 - TempleOS release: ISO as a GitHub release asset; pin its phimix fingerprint in the repo; face checks it when the ISO node is read (immutable release).
 - Our OS inside TempleOS (HolyC launcher loads the flat-64 payload; comms via the face's lattice port -> outer substrate -> analog link); the inner OS owns a writable sandbox store on the stick, survives `moire templeos new`.
 - All nodes contribute 100% of their resources to the lattice, abstracted per fabric/zero/golden-dome/router64 (shared gear memory, one node table). Faces stay moirés of the lattice.
+
+## gate6y (2026-12-21)
+- DONE: TempleOS release pin (phimix "TempleOS face release" = 5B8B8D2E9C62E4BB134D3EBF9E7E18B4, tests/isofp.asm), face checks it at ISO read.
+- DONE: our OS inside TempleOS: build/inner.bin (-DHDGL_INNER, org 0x1C100000, LBA 1024), face reserves top 64 MB (E820 type 2), `moire templeos inner <cmd>`, TempleOS taught Hdgl("<cmd>"), inner say -> ports 0xEB/0xEC -> outer plays twice.
+- NEXT: bench gate6y on H81 (VT-x face + inner). Then: hear into inner (frames inward via guest page), tunnel from inside, sandbox saved to stick (survives power cycle and `new` if chosen), all-nodes-share-resources (fabric Omega node table, shared 512 MB gear: wait for Josef's go on the gear).

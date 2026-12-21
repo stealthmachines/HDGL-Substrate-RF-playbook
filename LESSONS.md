@@ -74,3 +74,8 @@
 - QEMU HDA: a machine that has played and then records on its own (no output running) hears silence; duplex (play+record) works, and the H81 hears after saying. Two-QEMU tunnel test is skipped (GATE5_TUNNEL=1 to try); prove the round trip on the bench.
 - Shared rf_noise name existed (receiver noise peak, METAL): grep before naming.
 - Fractal atoms: in 16 log-energy frames only ~10 of 65 atoms are separable at |corr| < 0.8, so static uses 8 (3 bits). Josef prefers full-band "waterfall" (keyed random-phase tones = white noise to anyone without the key).
+
+## gate6y (2026-12-21)
+- Inner OS (our OS run by TempleOS with Call(0x1C100000)) triple-faulted on return: the saved RSP lived in .bss and the first-call bss clear wiped it. Anything that must survive a "clear my bss" step lives in .data. Find guest triple faults with `qemu -no-reboot -d int -D log` and read the FIRST exception.
+- The inner OS's first call must boot (sub_boot sets state up); a command first hit DivZero.
+- Bench for the inner OS without VT-x: plain QEMU + TempleOS ISO + `-device loader,file=inner.bin,addr=0x1C100000,force-raw=on` + monitor sendkey + screendump (needs -m 3072 so 0x1C000000 is RAM). The H81 face reserves the region via E820 type 2.
