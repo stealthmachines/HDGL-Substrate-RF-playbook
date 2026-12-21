@@ -106,3 +106,4 @@
 - DONE: TempleOS release pin (phimix "TempleOS face release" = 5B8B8D2E9C62E4BB134D3EBF9E7E18B4, tests/isofp.asm), face checks it at ISO read.
 - DONE: our OS inside TempleOS: build/inner.bin (-DHDGL_INNER, org 0x1C100000, LBA 1024), face reserves top 64 MB (E820 type 2), `moire templeos inner <cmd>`, TempleOS taught Hdgl("<cmd>"), inner say -> ports 0xEB/0xEC -> outer plays twice.
 - NEXT: bench gate6y on H81 (VT-x face + inner). Then: hear into inner (frames inward via guest page), tunnel from inside, sandbox saved to stick (survives power cycle and `new` if chosen), all-nodes-share-resources (fabric Omega node table, shared 512 MB gear: wait for Josef's go on the gear).
+- gate7d DONE: HDGL-SQL on any boot disk; inner sql via 0xED/0xEE. NEXT: face ATA hard-disk node backed by HDGL-SQL records (TempleOS own drive, dedup, append-only); then cores (AP bring-up, per-core lattice share, fabric node table, faces on any core); USB HID node if legacy mouse fails.

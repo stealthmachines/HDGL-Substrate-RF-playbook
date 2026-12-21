@@ -81,3 +81,6 @@
 - Bench for the inner OS without VT-x: plain QEMU + TempleOS ISO + `-device loader,file=inner.bin,addr=0x1C100000,force-raw=on` + monitor sendkey + screendump (needs -m 3072 so 0x1C000000 is RAM). The H81 face reserves the region via E820 type 2.
 - The hatch was "frozen" during long remote lines only because the doorbell WRITE32 was answered after the line ran. gate7a: ack first, ov_tick in long loops. Don't call a freeze from a slow command; call it from an unanswered ping.
 - TempleOS prints "Requires 512Meg" when E820 RAM < 512 MB (transient, but give it 528 MB). Face guest RAM 592 MB, inner OS at 0x21000000.
+- gate7d: an included asm file that ends in `section .bss`/.rodata leaves every later include's code in .bss (payload shrank 3 KB, silently). End every include with `section .text`.
+- The runtime handles `sql` BEFORE the payload hook; to override a runtime command, make the runtime return 0 for that case.
+- Store on USB/AHCI: store module disk vector (0xEFF008/10/18) -> INT 13h via the hatch thunk (bios_store.asm).
