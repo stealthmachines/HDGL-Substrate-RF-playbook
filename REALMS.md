@@ -1,7 +1,7 @@
 # REALMS — how the rest of the hardware joins the lattice (2026-12-21)
 
 Josef 12:31Z: "glean what we've learned as to finish abstractifying the rest of the hardware per the playbook and my utterances prior, all cores, UEFI, ACHI, mutable rebootable Temple of HDGL SQL"
-Josef 12:39Z (final edit): "This somewhat superseded face should help demystify as to the particulars, be sure to read up on Frontierland's MUD realms. Private mutable faces take up an address in this digital "world", MUD"
+Josef 12:42Z (final edit): "This somewhat superseded face should help demystify  as to the particulars, be sure to read up on Frontierland's MUD realms.  Private mutable faces take up an address in this digital "world", MUD for to help with our HDGL SQL human-friendly mutable faces"
 Source: frontierland5.zip (ZCHG v0.6 C daemon + frontierland1/frontierland MUD: browser_gateway.py, mud_terminal.c; zchg_store.c = HDGL-SQL C build, 8 strands point..octacube). RC write-up on Windows: Deploy World Computer\bench-logs-20261220-1955\ABSTRACTION-GLEANED.md.
 
 ## What the bench taught (every half-measure broke)
@@ -28,3 +28,9 @@ Source: frontierland5.zip (ZCHG v0.6 C daemon + frontierland1/frontierland MUD: 
 3. all cores as realm hosts.
 4. UEFI + GOP (Temple graphics, real arrow).
 5. AHCI (after SATA is enabled in H81 setup).
+
+## Built
+- gate7o (86f1283): Temple C: = HDGL-SQL table temple_<name>; address zchg://lattice/temple/<name>.
+- gate7p (e7b8c0a, img 58bfb97a...8c08): `cores` = MADT census + INIT-SIPI-SIPI (start page 0x5000, stacks 0x36800000), 64 rooms owned by live hosts[room mod n], heartbeats, hand-over log. QEMU -smp 4 OK. Wake at boot only after H81 bench (an AP fault could reset the machine into a boot loop).
+## Next: the human-friendly front (Josef: "MUD for to help with our HDGL SQL human-friendly mutable faces")
+- Frontierland's command set as the way into the faces: n/s/e/w + map (rooms = face addresses), look (room state: its face, C: rows, keeper core), get/inv (claims), talk (say to whoever is in the room). Underneath: HDGL-SQL rows.
