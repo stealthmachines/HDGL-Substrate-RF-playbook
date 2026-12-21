@@ -56,3 +56,6 @@ Python).
     plain words.
 13. Don't put `rm -rf` in shell one-liners in the agent environment (a
     safety check blocks it); write edit scripts to files instead.
+
+## GitHub master is Josef's (2026-12-21)
+- `master` on GitHub was Josef's original, oldest version. Never push to it or move it again, not even a fast-forward. Each version goes only to its own branch `gateNN` and tag `release-gateNN`. Push commands handed to Josef never name `master`.
