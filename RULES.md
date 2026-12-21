@@ -64,11 +64,12 @@ Python).
 Josef, verbatim:
 - "It should still be that ALL hardware is an abstraction per the githubs (zero, fabric, golden-dome, router64, etc.) I had provided prior on this subject of abstractification, even also the usb stick. I'm not mincing words, and neither should our playbook!"
 - "Don't forget, fabric had versions which eventually phased out even also graphs.. See also, this very repo, of course, based upon router64 and.. Symbolic-Machine, HDGL-golden-dome (all versions), zchg.org/t/1039/17, forum.zchg.org/t/876/9 ... I notice you're approaching hardware piecemeal but the most elegant solution tackles these things fundamentally"
-- "hence why all hardware inexorably of the global lattice, unless claimed by user"
+- "hence why all hardware, unformatted disk space inexorably of the global lattice, unless claimed by user" (final edit; earlier wordings "belongs to", "inexorably of")
 
 What that means here (sources: hdgl_fabric_6.26 + hdgl_fabric_compute on josefkulovany.com/demo/6.26.26 - HDGL Alternative Fabric/ = the graph-free fabric; Symbolic-Machine Z[phi] Omega pair; 1039/17 one register/one axiom; 876/9 8 octaves x double strand):
 - NO per-device nodes, NO node graph as the mechanism (gate7f-7i NODE 48 was the piecemeal path: retired in gate7k). Router64's Omega graph in the runtime is only a census.
 - One census at boot folds ALL hardware into genome_fp with the single primitive phi_fold(x, genome_fp, seq) = x*PHI32 + gfp*FIB32 + seq*SQRT_PHI32 (compute: CPUID 0/1/7, BIOS memory, PCI vendor:device). "The hardware is the seed. The field is the computation. The OS is the result."
 - Every hardware touch (port, memory-mapped register, firmware disk call, CPUID/RDTSC), by our OS AND by every face, is the same single transform on Omega = (a,b) (add-only, Symbolic-Machine). Where it lands (strand + / -, octave k, rung) comes out of the pair, not out of a device table. Hardware activity is lattice motion.
 - Hardware is OF the lattice (the same moire sense as faces), not owned by it. A user claim is the only exception (e.g. `moire templeos live` claims keyboard+mouse; Scroll Lock un-claims). While claimed, the lattice's own touches of that device are refused; release hands it straight back.
+- Unformatted disk space is of the lattice too: on the stick, everything not claimed (image area, TempleOS ISO, a user's formatted partition) is lattice store; a user formats/claims a range to take it.
 - A gate that adds a direct hardware access outside the one transform is a regression.
