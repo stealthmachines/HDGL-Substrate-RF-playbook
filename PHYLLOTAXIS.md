@@ -58,3 +58,15 @@ Also still owed (not superseded): UEFI + GOP, runtime loader and store module th
   Gate 1 timeout 40 -> 75 s: the 1 MB identity read is slow only with 18 TCG guests on 4 cores.
 - gate8a benched on the H81 17:05Z: identity matches Windows, boot within 30 s, 4 TB SATA served, all old checks unchanged. Stick LBA 0..4095 backed up in bench-logs-20261220-1955.
 - gate8b (branch gate8b, OS c2d0fbf, img dcfc4f7b...4199, identity with V5.03 7283C33D...EE83): TempleOS sends no FLUSH CACHE (DskATA.HC has none), so C: writes sat in RAM until 4096 or a face change. Now an idle write-back after 128 face rounds (only with the store open). 0x37/0xF9 SET MAX accepted. TempleOS write path: WRITE MULTI EXT 0x39, one sector per DRQ by rep outsd (ATAWriteBlks). DrvChk fault after CopyTree still unexplained: needs the H81 screen during the installer.
+
+## 2026-12-21 17:17Z correction (Josef): the two docs ARE the consolidation
+Josef, verbatim: "I thought that the two docs I had handed you were the clue to consolidating our layers to one elegant manifold?  No?"
+Yes. "Bottom-up" = the ORDER of building the manifold, not a reason to keep patching the old layers.
+Build order from here (each a gate, gates 1-4 + identity every time, img[:2048*512] installs, hatch unsealed unless turned on):
+1. DONE manifold step A (ea7e036): layer0..9 + store moved into phyllotaxis/{core,basin,strands,manifold}/, root phyllotaxis/omega.asm. Image byte-identical to gate8c (proof nothing was lost).
+2. DONE-ish step B (gate8d): four module files core/basin/strands/manifold.asm included by omega.asm; hdgl_phyllotaxis.hdgl (the one glyph Ω, Δθ 25032); STRAND_MASK 0x3F/0x37/0x40; tests/gate_suite.sh + `make gates` (purity counts per module).
+3. Temple C: inside the manifold: ATA command trace (`moire templeos disk trace`), then fix why DskPrt writes nothing (it returns 0 at once: Mount/BlkDev type/IDENTIFY). Strand 4: sandbox snapshots at 115808+ (`moire templeos save`).
+4. The ring at 0x21100000 ("ZRPHYLLO") replaces the inner OS ports 0xE9/0xEB-0xEE (count printed by the suite, now 16).
+5. One 64-byte DeltaOmegaSlot frame on every strand (tag at +0x38); then `rf carrier earth` (strand 5).
+6. Basin tiers SEED/WHRL/CRWN/ERTH; core cycles (YIN, NORM_CLOCK, ROT_I); purity counts driven to zero module by module (now core 16, basin 86, strands 205, manifold 31 mul/div source lines).
+Phimix itself stays byte-exact (it uses no K_64): K_64 is grown and used wherever the code had it typed.
