@@ -70,3 +70,7 @@ Build order from here (each a gate, gates 1-4 + identity every time, img[:2048*5
 5. One 64-byte DeltaOmegaSlot frame on every strand (tag at +0x38); then `rf carrier earth` (strand 5).
 6. Basin tiers SEED/WHRL/CRWN/ERTH; core cycles (YIN, NORM_CLOCK, ROT_I); purity counts driven to zero module by module (now core 16, basin 86, strands 205, manifold 31 mul/div source lines).
 Phimix itself stays byte-exact (it uses no K_64): K_64 is grown and used wherever the code had it typed.
+
+## 17:31Z additions (Josef) to the build order, after step 3 (Temple C:)
+3b. Machine signature removed from everything outward: hdgl://genome answers without the census, hatch frames with a session MAC, census only inside Ω. Check: two machines on the same build answer identically.
+3c. `share` setting: the user's granted idle share (cores, RAM, disk lattice space) works for the globe's generation when no room uses it.

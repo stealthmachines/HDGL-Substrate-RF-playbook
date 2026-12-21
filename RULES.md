@@ -79,3 +79,8 @@ What that means here (sources: hdgl_fabric_6.26 + hdgl_fabric_compute on josefku
 - PROCESS: check RULES.md + REALMS.md + FAMILY.md BEFORE proposing or building any design. Josef caught the playbook being skipped twice on 2026-12-21.
 
 - 2026-12-21 16:30Z: current direction = PHYLLOTAXIS.md (bottom-up, upgrade-only, MUD deferred). Read it with RULES/REALMS/FAMILY before any design.
+
+- 2026-12-21 17:31Z Josef, verbatim: "I now see what you're saying about rooms of our MUD carrying the resources with the user for to share resources with others, abstractified, via the mutual lattice of the room's experience.  However, there is a signature to attend which identifies the user's computer which must be mitigated entirely, and portions of idle hardware as permitted by user should be moved to the full globe's generation when not utilized by a given room. I also see that you're still picking at the immutable rebootable OS, which is very important."
+  RULE: nothing that leaves the machine may identify the computer. The hardware census (genome_fp, CPUID, disk serials, PCI ids) stays folded inside Ω locally and is never answered outward (hdgl://genome must stop exporting it). Outward identity = Sigma_Omega (same for every machine on the same build) + per-session keys. No machine MAC in hatch/tunnel frames.
+  RULE: the user grants a share of idle hardware (cores, RAM, disk); what a room is not using of that share goes to the full globe's generation, returned at once when the room needs it.
+  The immutable rebootable OS (Temple C:, sandbox snapshots) stays top priority.
