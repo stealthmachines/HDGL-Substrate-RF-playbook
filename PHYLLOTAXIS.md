@@ -19,7 +19,7 @@ expressed differently"):
    No mul/div/FPU/SSE. Emerged K_64 replaces every literal 0x9E37... in the code.
    Sigma_Omega = phimix128(K_64, LBA 0..2047 || ISO LBA 81920..115807), printed at boot,
    `omega id`, hdgl://omega/<32 hex>; tests/isofp.asm folds both ranges; `make gates` prints it.
-2. **gate8b, safe flash + sealed hatch.** Back up LBA 0..4095 over the hatch before flashing,
+2. **gate8c, safe flash + sealed hatch** (8b went to the mutable Temple fix). Back up LBA 0..4095 over the hatch before flashing,
    flash img[:2048*512] only, keep a fallback image. Hatch frames carry a phimix tag.
 3. **Mutable OS (not deferred).** Temple C: writes reach temple_<name> (open bug: installer
    DskPrt writes never arrived); sandbox snapshots at LBA 115808+ (`moire templeos save`).
@@ -56,3 +56,5 @@ Also still owed (not superseded): UEFI + GOP, runtime loader and store module th
   gate7r + V5.03 = A9A43100E423AE0775F74C2CF15CF5E4 (two independent computations agree).
   gate8a + V5.03 = 37B189CB372C1ADE84A836D7DE2A2E7E (QEMU boot print = make identity).
   Gate 1 timeout 40 -> 75 s: the 1 MB identity read is slow only with 18 TCG guests on 4 cores.
+- gate8a benched on the H81 17:05Z: identity matches Windows, boot within 30 s, 4 TB SATA served, all old checks unchanged. Stick LBA 0..4095 backed up in bench-logs-20261220-1955.
+- gate8b (branch gate8b, OS c2d0fbf, img dcfc4f7b...4199, identity with V5.03 7283C33D...EE83): TempleOS sends no FLUSH CACHE (DskATA.HC has none), so C: writes sat in RAM until 4096 or a face change. Now an idle write-back after 128 face rounds (only with the store open). 0x37/0xF9 SET MAX accepted. TempleOS write path: WRITE MULTI EXT 0x39, one sector per DRQ by rep outsd (ATAWriteBlks). DrvChk fault after CopyTree still unexplained: needs the H81 screen during the installer.
