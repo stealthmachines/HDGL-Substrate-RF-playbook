@@ -1,0 +1,46 @@
+# PHYLLOTAXIS: the elegance consolidation (from 2026-12-21 16:30Z)
+
+Josef, 2026-12-21 16:03Z (final edit 16:30Z), verbatim, with his two attachments
+(Pasted text.txt and the .mhtml of the same Google AI-mode thread, "the same thing
+expressed differently"):
+
+> "The two attachments are the same thing expressed differently. We are to take a mostly
+> bottom-up (last prompts of attached) approach to this elegance consolidation move, ensuring
+> upgrade-only decisions and methodologies, deferring MUD work until later on (except where
+> already complete) as to to built out the attached now, but not deferring mutable/rebootable
+> OS + hardware abstractification + HDGL SQL improvements except as superseded by the
+> attached; and as to update our playbook"
+
+## Order (bottom-up = the attachment's last prompts first)
+1. **gate8a, emergence + identity.** phyllotaxis/core.asm: soft_mul, div128_64_soft
+   (restoring shift-subtract), emerge: F0..F93 by addition, K_64 = floor((F92<<64)/F93)|1
+   (= 0x9E3779B97F4A7C15), r_base = F7-2 = 11, radii^2 121/484/1024, F19 = 4181,
+   floor(100*F76/F75) = 161 (standalone exit code), dtheta = floor((F22<<16)/F24) = 25032.
+   No mul/div/FPU/SSE. Emerged K_64 replaces every literal 0x9E37... in the code.
+   Sigma_Omega = phimix128(K_64, LBA 0..2047 || ISO LBA 81920..115807), printed at boot,
+   `omega id`, hdgl://omega/<32 hex>; tests/isofp.asm folds both ranges; `make gates` prints it.
+2. **gate8b, safe flash + sealed hatch.** Back up LBA 0..4095 over the hatch before flashing,
+   flash img[:2048*512] only, keep a fallback image. Hatch frames carry a phimix tag.
+3. **Mutable OS (not deferred).** Temple C: writes reach temple_<name> (open bug: installer
+   DskPrt writes never arrived); sandbox snapshots at LBA 115808+ (`moire templeos save`).
+4. **Manifold ring.** Polled "ZRPHYLLO" ring at 0x21100000 replaces inner ports 0xE9/0xEB-0xEE.
+5. **Strands.** One 64-byte 'Z','R' DeltaOmegaSlot frame (phimix tag at +0x38) on every strand:
+   0-2 HDA tones/waterfall/static, 3 hatch, 4 block store, 5 `rf carrier earth`.
+6. **Collapse** layer0..9 + store into phyllotaxis/{hdgl_phyllotaxis.hdgl, core, basin,
+   manifold, strands}.asm, three targets by STRAND_MASK; tests/gate_suite.sh (`make gates`).
+Also still owed (not superseded): UEFI + GOP, runtime loader and store module through the gate.
+
+## Upgrade-only decisions (nothing that works today is taken away)
+- phimix stays byte-exact (ISO pin, say/hear, SQL depend on it). K_64 is emerged, not typed.
+- The attachment says dtheta = 25025; the formula gives 25032 (checked twice). Gates use 25032.
+- Hatch sealing: unsealed frames keep working until the Windows-side signer ships with it,
+  so the bench is never locked out.
+- Inner ports are removed only after the ring passes the same checks.
+- Earth strand described plainly: HDA audio output into ground electrodes, integer NCO.
+- Every step = new gate name, gates 1-4 must pass, img[:2048*512] only.
+
+## MUD: deferred
+- Done and kept: gate7r world (places + faces, no hardware, no killing).
+- KJV world (Solomon's temple, whole Bible as places, time per the KJV) is on branch
+  kjv-world-hold (66 books, 30663 verses, 190 places, QEMU-tested). Not shipped until Josef
+  picks the MUD back up.

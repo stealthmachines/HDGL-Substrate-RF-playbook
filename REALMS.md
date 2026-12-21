@@ -34,6 +34,8 @@ Source: frontierland5.zip (ZCHG v0.6 C daemon + frontierland1/frontierland MUD: 
 - gate7o (86f1283): Temple C: = HDGL-SQL table temple_<name>; address zchg://lattice/temple/<name>.
 - gate7p (e7b8c0a, img 58bfb97a...8c08): `cores` = MADT census + INIT-SIPI-SIPI (start page 0x5000, stacks 0x36800000), 64 rooms owned by live hosts[room mod n], heartbeats, hand-over log. QEMU -smp 4 OK. Wake at boot only after H81 bench (an AP fault could reset the machine into a boot loop).
 ## Next: the human-friendly front (Josef: "MUD for to help with our HDGL SQL human-friendly mutable faces")
-- Frontierland's command set as the way into the faces: n/s/e/w + map (rooms = face addresses), look (room state: its face, C: rows, keeper core), get/inv (claims), talk (say to whoever is in the room). Underneath: HDGL-SQL rows.
+- Frontierland's command set as the way into the faces: n/s/e/w + map (rooms = face addresses), look (room state: its face, C: rows; no hardware), get/inv (claims), talk (say to whoever is in the room). Underneath: HDGL-SQL rows.
 - gate7q (a391300): `world` MUD front (never shipped: it showed keeper cores).
 - gate7r (0101ed0, img 1ac743ff...ac14): hardware removed from the world (look/map/inv show places and faces only); cores = more steps of the one Omega, hw_T uses cmpxchg16b once cores are awake. QEMU smp4/smp1 OK, gates 1-4 pass.
+
+## 2026-12-21 16:30Z: MUD deferred (see PHYLLOTAXIS.md). KJV world held on branch kjv-world-hold.

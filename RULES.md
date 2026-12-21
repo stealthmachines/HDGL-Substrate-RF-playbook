@@ -77,3 +77,5 @@ What that means here (sources: hdgl_fabric_6.26 + hdgl_fabric_compute on josefku
   - golden-dome (all versions): "The hardware IS the genome", everything derived. No core/port/device/host identity in any face, room, map or address (privacy), no per-room/per-core bookkeeping (performance).
   - Cores = more steps of the one Omega (gate7r): no owner, host, heartbeat or name per core. gate7p's cores-as-rooms was WRONG (built from Frontierland code without checking this file first).
 - PROCESS: check RULES.md + REALMS.md + FAMILY.md BEFORE proposing or building any design. Josef caught the playbook being skipped twice on 2026-12-21.
+
+- 2026-12-21 16:30Z: current direction = PHYLLOTAXIS.md (bottom-up, upgrade-only, MUD deferred). Read it with RULES/REALMS/FAMILY before any design.
