@@ -1,3 +1,13 @@
+# UPDATE 2026-12-21 12:00Z: gate7m built (read this before the older notes below)
+- gate7k benched on H81 by RC (7l = same code + README): hatch through the gate OK, `hw` genome_fp 0x1EF47D2C / 13 PCI / ~22.8M touches, audio rf cal 0 underruns, TempleOS new + remote `type Dir;` OK. BUG: `sql open josef-sandbox` over the hatch never answered (done not set, len 0); hatch answered the next line at once.
+- H81 USB (RC): xHCI 0:14.0 8C31 BAR F7200004, XUSB2PR=0/XUSB2PRM=0xFFF, USB3_PSSEN=0/USB3PRM=3 -> all USB2 ports on the EHCIs (1A.0, 1D.0, BIOS owned, SMI on). Mouse there -> BIOS legacy only gives kbd.
+- Josef 11:36Z: "Regarding that mouse, would it be very difficult to have it live in both environments seamlessly as to assign scroll lock button function of changing between environments upon left mouse click?"
+- gate7m (OS 7fb5a49, img sha 9e3f0ceb...37ac, zip+bundle): layer7_usb/usb_xhci.asm = xHCI taken from firmware (writes XUSB2PR<-XUSB2PRM, USB3_PSSEN<-USB3PRM, legacy handoff), boot HID kbd+mouse every root port, polled, all MMIO through hw_gate; `usb [watch [s]]`; payload header +72 = key source (runtime .kbd_poll reads USB keys after `usb`). live: one pointer, rows 0-22 Temple / 23-24 console; left click on the other side switches; Scroll Lock kept. QEMU: enumerates kbd+mouse, all reports, USB kbd drives console. Face path untestable here (no VT-x).
+- sql hang, probable cause (not reproduced: SeaBIOS clears low RAM on reset, AMI may not): payload bss never cleared, so a warm reset kept bs_on + store vectors pointing into the OLD build. 7m: sub_boot clears bss (section..bss.start..metal_end), bs_init clears 0xEFF000 vector + 0xF00000 sig, bs_sql always sets rf_sink. ov_console saves/restores OV_RXB (bs_setup wrote into the frame being served) + breadcrumbs OV_CON+0x10 (1 running/2 back), +0x14 firmware disk calls, +0x18 last LBA.
+- hw Omega now one 64-bit number each (sub_puthex64).
+- Gates 1/2 23/23, 3 6/6, 4 14/14 on 7m.
+- NEXT bench (RC): install 7m, reboot; `sql open josef-sandbox` (if hang: READ32 OV_CON+0x10/0x14/0x18); `usb` (expect xHCI taken, kbd+mouse ports); `moire templeos new` then `moire templeos live`; Josef moves/clicks mouse in Temple, clicks bottom rows to leave, clicks Temple rows to go back. After `usb`, local keys no longer close the hatch (no 8042 emulation).
+
 # HANDOFF (2026-12-21 03:30Z, before Josef's usage gap) — read this FIRST
 
 ## Where things stand
