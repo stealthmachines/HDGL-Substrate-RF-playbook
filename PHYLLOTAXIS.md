@@ -74,3 +74,18 @@ Phimix itself stays byte-exact (it uses no K_64): K_64 is grown and used whereve
 ## 17:31Z additions (Josef) to the build order, after step 3 (Temple C:)
 3b. Machine signature removed from everything outward: hdgl://genome answers without the census, hatch frames with a session MAC, census only inside Ω. Check: two machines on the same build answer identically.
 3c. `share` setting: the user's granted idle share of the WHOLE machine (every device's engine, per HDGL-fabric's best version; 17:33Z) works for the globe's generation when no room uses it.
+
+## Built since
+- gate8e (benched 17:4xZ): manifold works on H81, seal works with the Windows signer (signed obeyed, unsigned ignored, signed `seal off`). Trace: TempleOS only ever sent IDENTIFY (master E0, slave F0) x3, never NATIVE MAX/READ/WRITE.
+- gate8f (branch gate8f, img fabf0aa5...fd66, identity with V5.03 41D4D95D...DF1A): absent slave now reads 0 (ATAInit's BSY poll with F0 still selected got 0xFF forever, so BlkDevInit failed and Mount/DskPrt returned 0). Rebootable Temple: `moire templeos save/restore`, LBA 115808+ ('ZRSNAP01' header written last, Sigma_Omega bound, phimix(K_64) tag over all; state = mf_snap0..mf_snap1 + 0x0CB0000 128 KB + nonzero guest pages; C: from HDGL-SQL, td_load after; ISO + inner reloaded). QEMU test build -DSN_TEST passed across two boots + tamper refused.
+
+## Glean review (17:35Z request; the bench's GLEAN-REVIEW.md) — added to the order after Temple C:
+4b. Strand 4 dedup: every 4 KB block named by phimix128(K_64, block) and stored once (C: sectors, snapshots, SQL strands, the ISO's own blocks); a snapshot = manifest of block ids (its own Omega id names it); fetch by hdgl://omega/<id> from peers over the tunnel, verified on arrival; requests name content, never the asker's hardware. Bench: snapshot twice = ~0 new blocks.
+4c. Automatic seed snapshot on UNLOCK->LOCK besides `moire templeos save`.
+5b. Core algebra in core.asm: yang_inv S, YIN w<-w^2-2 from 3 (3,7,47,2207,4870847), NORM_CLOCK Q=(-1)^k, sign test 5a^2 vs (2b+a)^2, euler (0,-1), Frobenius p mod 5 readout, ROT_I/NULL_GRID; `phyllo` status command.
+5c. Basin tiers SEED/WHRL/CRWN/ERTH: arms and 3-axis precession as sliding Fibonacci 3-tuples (emerged, not typed), z_fold, 128 nodes stepped by dtheta, cross-tier lock gate. genome_fp stays local (17:31 rule), never in an outer tier's output.
+5d. Ring atoms: CONSOLE, SAY_TX/RX (Hdgl("hear")), TUNNEL_REQ, SQL_REQ/RES, SANDBOX_SNAP; inward delivery with the crown blind to the seed's plaintext.
+5e. Strand frame: the doc's 64 B slot (phimix at +0x38) vs the hatch's seq+16 B tag: use one frame with seq (replay guard) + 16 B tag on every strand.
+5f. Purity gate: no mul/div/FPU/SSE in core, no 0xE9/0xEB-0xEE in the manifold, inner fits 0x21101000..0x25100000, NO_OVERLORD build in the suite.
+5g. Loader/store module through the gate (ties to the 17:33 whole-hardware rule). HDA DEVC bit 11 snoop; i217-V RCTL 0x04008802 for non-H81 nodes. Earth frequency: the doc has 39.19 and 39.15: emerge one (5 x 7.83 = 39.15).
+Seal stays OFF by default until Josef says (docs say on; signer works now).
