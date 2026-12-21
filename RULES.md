@@ -65,4 +65,4 @@ Python).
 - Node table = router64's Omega graph at 0x200000 (128-byte nodes: identity, type, subtype=backend, state, caps, parent/child/sibling, transform, flags, data0; +80.. ops). Classes per fabric (CPU, MEM, IO, COMPILER/STORAGE...).
 - A gate that adds direct hardware access is a regression. A gate that touches a still-direct device must move it behind a node or list it below.
 - Still direct (debt, move each behind a node): HDA/AC'97 soundcard (layer7), RTL8168 NIC in the hatch (runtime has its NIC node 9 but overlord.asm drives MMIO itself), 8042 keyboard/mouse (console + tf_phys), PIC/PIT/CMOS of the machine, VGA text screen, COM1, CPUID/RDTSC leaks into faces, the hatch's own disk opcodes.
-- Done: boot disk = NODE 48 STORAGE (gate7f, transforms since gate7h; not yet folded into the genome sequence): HDGL-SQL, TempleOS ISO node, inner OS image all go through it.
+- Done: boot disk = NODE 48 STORAGE (gate7f, transforms since gate7h, in the genome sequence since gate7i: `genome omega` = fabric omega_type_to_base + djb2, low 32 bits seed the basin; node linked under IO): HDGL-SQL, TempleOS ISO node, inner OS image all go through it.
