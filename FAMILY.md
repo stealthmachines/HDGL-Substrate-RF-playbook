@@ -26,3 +26,7 @@ branch or the newest branch on trust. Read this first, then check the branch.
 - Drivers are families with fallbacks (hdgl_nic.asm: Intel e1000 family incl.
   i217-V + Realtek 8168/8169 + Atheros compat).
 - A face sees the substrate as its own resource (QEMU-alternative: /lattice/slots).
+
+## The graph-free fabric (found 2026-12-21; this is the line to follow for hardware)
+- hdgl_fabric_6.26 (2026-06-26, hdgl_fabric.asm) and hdgl_fabric_compute (06-28, hdgl_analog.asm, "The hardware is the seed. The field is the computation. The OS is the result.") on josefkulovany.com/demo/6.26.26 - HDGL Alternative Fabric/ (also day 2/3/4 folders: alternative-fabric-hdgl-wire-*, analog_underlay*, hdgl_analog_alpine0..4, analog_processor corpus). No OTYPE_/OMEGA_BASE: hardware folds into genome_fp (phi_fold), lattice seeded from it (slot i = fold(i, gfp, i>>3), slot 127 = gfp), tick from hardware activity, compute placed by resonance (ACCEPT/DEFER/REJECT).
+- fabric v0.1-v0.4, 0.3v2, frozen-core, golden-dome v0.0-v0.2 and every router64 (incl. gpu v3-v8, v0.4.4-sql-bootable) still build the Omega graph.

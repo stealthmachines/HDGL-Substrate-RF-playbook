@@ -60,9 +60,15 @@ Python).
 ## GitHub master is Josef's (2026-12-21)
 - `master` on GitHub was Josef's original, oldest version. Never push to it or move it again, not even a fast-forward. Each version goes only to its own branch `gateNN` and tag `release-gateNN`. Push commands handed to Josef never name `master`.
 
-## ALL hardware is an abstraction (Josef, 2026-12-21, not negotiable)
-- Every piece of hardware, the USB stick included, is reached ONLY as an Omega node, per Josef's repos: hdgl-zero, HDGL-fabric, HDGL-golden-dome, hdgl_router64 (and the rest of that family, FAMILY.md). No layer, face, store or command touches a port, MMIO register, firmware call or disk sector directly. As fabric does it: a request is a TRANSFORM applied to a node (Omega_n+1 = T(Omega_n): request fields in the node, named transform like STORE_READ_FRAME, state REQUEST -> EXECUTED -> READY); the node's backend carries it out. No call-slot driver tables. The graph is the genome (CPU A, MEM C, IO G, COMPILER/STORAGE T); across machines one Omega graph = one OS.
-- Node table = router64's Omega graph at 0x200000 (128-byte nodes: identity, type, subtype=backend, state, caps, parent/child/sibling, transform, flags, data0; +80.. ops). Classes per fabric (CPU, MEM, IO, COMPILER/STORAGE...).
-- A gate that adds direct hardware access is a regression. A gate that touches a still-direct device must move it behind a node or list it below.
-- Still direct (debt, move each behind a node): HDA/AC'97 soundcard (layer7), RTL8168 NIC in the hatch (runtime has its NIC node 9 but overlord.asm drives MMIO itself), 8042 keyboard/mouse (console + tf_phys), PIC/PIT/CMOS of the machine, VGA text screen, COM1, CPUID/RDTSC leaks into faces, the hatch's own disk opcodes.
-- Done: boot disk = NODE 48 STORAGE (gate7f, transforms since gate7h, in the genome sequence since gate7i: `genome omega` = fabric omega_type_to_base + djb2, low 32 bits seed the basin; node linked under IO): HDGL-SQL, TempleOS ISO node, inner OS image all go through it.
+## ALL hardware is of the global lattice (Josef, 2026-12-21, not negotiable)
+Josef, verbatim:
+- "It should still be that ALL hardware is an abstraction per the githubs (zero, fabric, golden-dome, router64, etc.) I had provided prior on this subject of abstractification, even also the usb stick. I'm not mincing words, and neither should our playbook!"
+- "Don't forget, fabric had versions which eventually phased out even also graphs.. See also, this very repo, of course, based upon router64 and.. Symbolic-Machine, HDGL-golden-dome (all versions), zchg.org/t/1039/17, forum.zchg.org/t/876/9 ... I notice you're approaching hardware piecemeal but the most elegant solution tackles these things fundamentally"
+- "hence why all hardware inexorably of the global lattice, unless claimed by user"
+
+What that means here (sources: hdgl_fabric_6.26 + hdgl_fabric_compute on josefkulovany.com/demo/6.26.26 - HDGL Alternative Fabric/ = the graph-free fabric; Symbolic-Machine Z[phi] Omega pair; 1039/17 one register/one axiom; 876/9 8 octaves x double strand):
+- NO per-device nodes, NO node graph as the mechanism (gate7f-7i NODE 48 was the piecemeal path: retired in gate7k). Router64's Omega graph in the runtime is only a census.
+- One census at boot folds ALL hardware into genome_fp with the single primitive phi_fold(x, genome_fp, seq) = x*PHI32 + gfp*FIB32 + seq*SQRT_PHI32 (compute: CPUID 0/1/7, BIOS memory, PCI vendor:device). "The hardware is the seed. The field is the computation. The OS is the result."
+- Every hardware touch (port, memory-mapped register, firmware disk call, CPUID/RDTSC), by our OS AND by every face, is the same single transform on Omega = (a,b) (add-only, Symbolic-Machine). Where it lands (strand + / -, octave k, rung) comes out of the pair, not out of a device table. Hardware activity is lattice motion.
+- Hardware is OF the lattice (the same moire sense as faces), not owned by it. A user claim is the only exception (e.g. `moire templeos live` claims keyboard+mouse; Scroll Lock un-claims). While claimed, the lattice's own touches of that device are refused; release hands it straight back.
+- A gate that adds a direct hardware access outside the one transform is a regression.
