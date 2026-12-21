@@ -1,3 +1,28 @@
+# HANDOFF FOR THE NEW CONVERSATION (2026-12-21 18:05Z) — read this FIRST, then RULES, REALMS, FAMILY, PHYLLOTAXIS
+
+Josef 17:50Z: "you are consuming tokens at a rapid pace. We need to open a new conversation after preparing our readme's and playbook is ready for the transition after ensuring that our mutable rebootable work is complete and any other loose ends."
+
+## Where things stand
+- Latest: gate8g (block store, dedup). Built on gate8f. Zip+bundle in Library /mnt/project-files/hdgl-substrate-rf/HDGL-Substrate-RF-gate8g.*. Repo: phyllotaxis/ tree (omega.asm root; core/basin/strands/manifold modules). `make gates` = whole suite.
+- Mutable rebootable Temple: C: in HDGL-SQL (temple_<name>), idle write-back (8b), ATA trace (8e), absent slave reads 0 so C: mounts (8f), `moire templeos save/restore` (8f), dedup block store (8g: snapshot 'ZRSNAP02' = list of 16-byte block names; second save = 0 new blocks; restore after reboot OK; tampered block refused). All QEMU-tested; the face itself needs the H81 (no VT-x here).
+- Bench: 8e passed on H81 (manifold, seal with RC's host signer, trace). The trace led to the 8f slave fix. The 8f install froze the H81 three times while staging (_read_staged_fast) before verify; Josef asked to press reset; stick should still hold 8e. NEXT bench: install 8g, Temple installer onto C:, save, reboot, restore; Josef re-checks keyboard + mouse by hand.
+- Physical kbd/mouse: last confirmed on 7m (keys typed, mouse moved, clicks switch worlds; no visible arrow until Temple's graphics/GOP).
+
+## FIRST JOB (Josef 17:53-18:00Z, he is angry this slipped)
+"our layers were consolidated and with it was supposed to be the other hardwares, NOT stand-alone hardware!!!!! you were supposed to ensure things like GPU were utilized universally via abstractification per the fabric git (https://github.com/stealthmachines/HDGL-fabric/c) and its best evolutions, grr......"
+"even now you're solving an individual hardware problem piecemeal rather than honoring the fabric github and its evolutions, are we going to do this for every driver ever made in the traditional way, or are you going to finally honor the fabric git and its evolutions?!"
+- READ HDGL-fabric/c and its best evolutions (fabric 6.26/compute, golden-dome, router64_gpu) BEFORE designing.
+- The whole machine is ONE fabric: the census folds every PCI function (GPU, HDA, xHCI, AHCI, NIC, MEI, EC/keyboard MCU, ...) into the one Ω; each joins the same way (registers, memory windows, DMA, interrupts as fabric cells); work flows over the whole fabric. NO per-device drivers/modules (no "GPU engine"). Fold today's xHCI/AHCI/HDA code into that one form. Part of finishing the phyllotaxis collapse.
+- From HDGL-fabric (hdgl_fabric.hdgl, SUITE.hdgl, hdgl_genome_fabric.h): "Ωₙ₊₁ = T(Ωₙ) — the universal tick. Everything else is a consequence." Genome = Omega graph -> base-4 -> stats -> ALL parameters (no hardcoded domain values). Fabric loader: ANY payload is a glyph; identity = phi_fold(content_hash, genome_fp); strand = phi_tau(identity) mod strand_count; authority = holder of that strand by D_n consensus; INIT->EXECUTED. "The fabric doesn't care what the payload is." "The hardware IS the key. The phi-lattice IS the scheduler."
+- So: every resource the census finds (CPU threads, GPU, controller DMA, codec, storage, peers via rooms) is a STRAND HOLDER; work items are glyphs the one scheduler places on strands; what a device can do is read from its own self-description (PCI class/BARs/capabilities, ATA IDENTIFY, USB descriptors) through ONE generic path. Temple's virtual disk too: a strand-4 glyph served generically, not ATA special cases. Next gates: generic census->strand-holder path first, GPU as the first non-CPU holder.
+- Honest limit (say it plainly): without a vendor command set a device contributes only what standard interfaces expose (memory, DMA, standard classes).
+- With it: no machine signature outward (17:31Z), whole-machine idle share to rooms and globe (17:33Z). Then the PHYLLOTAXIS order (4b dedup to C:/ISO/SQL + hdgl://omega/<id>, 4c auto snapshot, ring, strand frame, basin tiers, earth, core algebra, purity, UEFI+GOP, loader/store through the gate).
+
+## Process
+- Commits as Josef only, no Claude attribution. Never push GitHub; give commands (cd archive first; branch gateNN + tag release-gateNN; NEVER master/original; no force).
+- Freeze = no ping 30 s -> "press reset" at once. Seal stays off until Josef says.
+- RC's own notes: Deploy World Computer\bench-logs-20261220-1955\BENCH-HANDOFF.md (17:51Z section).
+
 # UPDATE 2026-12-21 12:40Z: gate7n built
 - gate7m on H81: sql over hatch FIXED; `usb` found kbd port 4, mouse port 9, stick port 10 (left alone). Josef: mouse moves + clicks switch worlds, typed Dir; into Temple via our USB path, BUT no visible cursor ("contrived"; only Temple's own edge highlighting). And after `usb` the firmware could not read the stick (INT13 ax=0x8000): ISO/store cut off.
 - WHY 7m broke the ISO (Josef 12:10Z: "would this conflict exist if you were truly abstrictifying the hardware per the playbook?" -> NO): piecemeal. Disk still went through firmware INT13 (lattice only counted it) while `usb` took the xHCI for HID only. Fundamental = controller joins the lattice whole once; every device on it served by our own path; no firmware in between.

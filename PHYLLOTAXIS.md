@@ -79,6 +79,10 @@ Phimix itself stays byte-exact (it uses no K_64): K_64 is grown and used whereve
 - gate8e (benched 17:4xZ): manifold works on H81, seal works with the Windows signer (signed obeyed, unsigned ignored, signed `seal off`). Trace: TempleOS only ever sent IDENTIFY (master E0, slave F0) x3, never NATIVE MAX/READ/WRITE.
 - gate8f (branch gate8f, img fabf0aa5...fd66, identity with V5.03 41D4D95D...DF1A): absent slave now reads 0 (ATAInit's BSY poll with F0 still selected got 0xFF forever, so BlkDevInit failed and Mount/DskPrt returned 0). Rebootable Temple: `moire templeos save/restore`, LBA 115808+ ('ZRSNAP01' header written last, Sigma_Omega bound, phimix(K_64) tag over all; state = mf_snap0..mf_snap1 + 0x0CB0000 128 KB + nonzero guest pages; C: from HDGL-SQL, td_load after; ISO + inner reloaded). QEMU test build -DSN_TEST passed across two boots + tamper refused.
 
+## 18:00Z: FIRST in the order (before 3b): the whole machine as one fabric per HDGL-fabric/c, no stand-alone hardware, no per-device drivers. See HANDOFF.md.
+
+## Built 8g: 4b block store for Temple snapshots (strands/blocks.asm, ZRSNAP02). C:/ISO/SQL + fetch by hdgl://omega/<id> still owed.
+
 ## Glean review (17:35Z request; the bench's GLEAN-REVIEW.md) — added to the order after Temple C:
 4b. Strand 4 dedup: every 4 KB block named by phimix128(K_64, block) and stored once (C: sectors, snapshots, SQL strands, the ISO's own blocks); a snapshot = manifest of block ids (its own Omega id names it); fetch by hdgl://omega/<id> from peers over the tunnel, verified on arrival; requests name content, never the asker's hardware. Bench: snapshot twice = ~0 new blocks.
 4c. Automatic seed snapshot on UNLOCK->LOCK besides `moire templeos save`.
