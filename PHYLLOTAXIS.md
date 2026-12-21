@@ -73,4 +73,4 @@ Phimix itself stays byte-exact (it uses no K_64): K_64 is grown and used whereve
 
 ## 17:31Z additions (Josef) to the build order, after step 3 (Temple C:)
 3b. Machine signature removed from everything outward: hdgl://genome answers without the census, hatch frames with a session MAC, census only inside Ω. Check: two machines on the same build answer identically.
-3c. `share` setting: the user's granted idle share (cores, RAM, disk lattice space) works for the globe's generation when no room uses it.
+3c. `share` setting: the user's granted idle share of the WHOLE machine (every device's engine, per HDGL-fabric's best version; 17:33Z) works for the globe's generation when no room uses it.
