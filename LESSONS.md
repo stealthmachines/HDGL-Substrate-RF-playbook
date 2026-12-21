@@ -79,3 +79,5 @@
 - Inner OS (our OS run by TempleOS with Call(0x1C100000)) triple-faulted on return: the saved RSP lived in .bss and the first-call bss clear wiped it. Anything that must survive a "clear my bss" step lives in .data. Find guest triple faults with `qemu -no-reboot -d int -D log` and read the FIRST exception.
 - The inner OS's first call must boot (sub_boot sets state up); a command first hit DivZero.
 - Bench for the inner OS without VT-x: plain QEMU + TempleOS ISO + `-device loader,file=inner.bin,addr=0x1C100000,force-raw=on` + monitor sendkey + screendump (needs -m 3072 so 0x1C000000 is RAM). The H81 face reserves the region via E820 type 2.
+- The hatch was "frozen" during long remote lines only because the doorbell WRITE32 was answered after the line ran. gate7a: ack first, ov_tick in long loops. Don't call a freeze from a slow command; call it from an unanswered ping.
+- TempleOS prints "Requires 512Meg" when E820 RAM < 512 MB (transient, but give it 528 MB). Face guest RAM 592 MB, inner OS at 0x21000000.
