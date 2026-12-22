@@ -1,5 +1,12 @@
 # HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
 
+# UPDATE 2026-12-22 12:55Z: gate8j built (hatch log)
+- Black box after Josef's 12:18Z reset: Temple's last line (`screen`) ended cleanly; the hatch was idle when the cable went quiet. Asked Josef whether the H81 still took keys at the reset (NIC-only death vs CPU hang): no answer yet.
+- gate8j 5aca44b (branch gate8j on gate8i), overlord.asm only + README: hatch log at OVL_RAM 0x36F08000 (prev copy 0x36F0A000, magic ZROVLOG1, 256 x 16 B entries: op|0x100, [RXB+15], [RXB+19], t=TSC>>20): every frame obeyed, heartbeat every 4096 wait turns, OVL_IN = opcode being served (0 = waiting), ring rebuilds, TX failures. `overlord last` prints the last boot's. Idle repair: was 3,000,000 turns then ack+RX-on; now after OVL_QUIET 8192 (TSC>>20, ~2.5 s) with no frame, ov_arm_rx rebuilds the ring (resync). Turn count was stretched by 8i's USB poll.
+- QEMU: gates as before (gate2 face_ref pre-existing); `overlord last` before/after system_reset with -m 1024 OK. The hatch loop itself can't run in QEMU (no RTL8168).
+- img sha256 645e60c9...098a; identity ZRPHYLLO:903A4F8E1ADF289F95DC03AB959D1BEE (with V5.03). zip+bundle in archive + Library.
+- NEXT: Josef flashes 8j; after any quiet cable: reset, `overlord last`, `moire templeos disk last`. Then the installer stall (CPU99 copying ACDefs.DATA.Z).
+
 # UPDATE 2026-12-22 12:30Z: gate8i on the H81, USB fix confirmed, backport to 7n-8h
 - 12:11Z Josef: the 585A2301... identity was his 8h reflash (he gave it 8h again); 8i now reads 45F6E657... = computed. 12:12Z: "the USB keyboard problem is fixed!" (no PS/2 press).
 - Temple installer on 8i (fresh store after full reflash): both questions answered, C:/D: partitioned + formatted, copy started; `type y` 15 s, 30,056 sectors written to temple_c in one line, hatch answered throughout (8h slicing + 8i whole sectors worked). Then it spins: CPU99, RIP 0x00022545, copying C:/Adam/AutoComplete/ACDefs.DATA.Z, 4,000+ rounds with no new C: I/O; last ATA = clean single-sector writes ~LBA 0x4FC0. Suspect T: (ATAPI) or an unmodeled port (0x61, 0x92 touched). Not yet diagnosed.
