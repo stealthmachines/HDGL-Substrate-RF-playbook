@@ -1,5 +1,13 @@
 # HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
 
+# UPDATE 2026-12-22 12:00Z: gate8i built
+- Josef 11:46-11:53Z: flashed 8h himself (H81 kept RAM through reset: `disk last` read the box from RAM). Bug: physical USB kbd/mouse dead until one PS/2 key press. "just works" matters for keyboard, mouse, all hardware (abstractify, synesthesia, fabric). "mutable, rebootable OS (and not necessarily focusing on only Temple) is also a priority." Store RMW per 512 bytes "doesn't sound good!" No gate7-vs-gate8 bench table now.
+- Cause of the USB bug: ov_serve (hatch open at boot) waits for a LOCAL KEY to close, but watched only 8042 + COM. USB keys queued in xh_cq never closed it, so the shell never ran until a PS/2 key. Fix: ov_serve polls USB every 64 turns; a USB make code closes the hatch and stays queued for the shell.
+- Store: .hz_disk_put/.hz_disk_get move whole sectors straight via V_WRITE/V_READ, HZ_RUN=64 sectors per call (32 KB = USB bounce); RMW only partial sectors. Arithmetic: 4096 C: rows ~4.5 MB = ~18,000 calls before, ~150-300 now (not yet measured on metal).
+- gate8i commit d1c8b5f (branch gate8i, on gate8h 9232cd9), img sha256 ce3a10ec...23fe, zip in archive + Library. QEMU gates unchanged (gate2 face_ref link error pre-existing). Identity (no ISO) ZRPHYLLO:73069F87488E0A062314DFBA1403D641.
+- Open: H81 reported identity 585A2301... after Josef's 8h flash vs my computed 8h+V5.03 0A0063B6...: unexplained; recheck with 8i (compute with sigma_omega.py.txt img ISO.zip).
+- NEXT bench: install 8i; Josef: USB keyboard at boot with no PS/2 press; then Temple installer in short lines, `moire templeos disk last` after any freeze. Then mutable/rebootable beyond Temple (any face), then the fabric.
+
 # UPDATE 2026-12-21 18:45Z: gate8h built (first bench item of the new conversation)
 - Bench of 8g (RC 18:10-18:16Z): install OK, identity matched, slave fix works. TempleOS's installer wrote ~8,200 sectors to temple_c (they survived the reset: C: is now HALF-PARTITIONED), then the H81 went silent for 30 s inside the SECOND `moire templeos type y`, twice. The freeze took the RAM ATA trace with it.
 - Finding: `type` ALREADY stopped after 600 rounds. What held the core was ONE round: the in-loop write-out (td_flush) wrote the whole backlog (4096+ rows, each row ~1 KB hex; the store's hz_disk_put does read-modify-write per 512-byte sector = 2 firmware/USB I/Os per sector) with no OVTICK, so the hatch went unanswered. Not yet proven slow-vs-hung: the black box will say.
