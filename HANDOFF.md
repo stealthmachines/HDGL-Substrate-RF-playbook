@@ -127,3 +127,11 @@ Josef 17:50Z: "you are consuming tokens at a rapid pace. We need to open a new c
 - Commits as Josef only, no Claude attribution. Never push GitHub; give commands: cd "$env:USERPROFILE\Downloads\Deploy World Computer\archive" first; only branch gateNN + tag release-gateNN; NEVER master/original.
 - Freeze = no ping 30 s -> tell Josef "press reset"/"flash" at once.
 - Push repo + playbook to mirrors every turn: /mnt/project-files/hdgl-substrate-rf/git/.
+
+## UPDATE 2026-12-22 ~17:25Z — gate8n (installed on the H81)
+- gate8n (a9c508e, from gate8m): C: in the block store (4 KB blocks named by Ω string, one signed 32-byte root row per write-out in temple_<name>, read back at load); `moire templeos boot` boots TempleOS from C: (INT 13h DL=0x80, INT 16h from the typed queue); store refuses (never signs) a statement that does not fit (H_FULL); SUB_SECTORS 256.
+- games: `games`, `games nik [n1 [n2]]` = Ninja Nik, phyllotaxis/manifold/game_nik.asm. Ported from the HTML version (Josef asked: Niko→Nik, Noah→NoNo). VGA text half blocks, own DAC palette, PC speaker, 60 fps by TSC calibrated on PIT ch2.
+  - Trap: port 0x61 is inside the keyboard claim (0x60-0x64); touch it with hw_who=HW_FACE or it reads 0xFF and writes are refused.
+- Local test kit (scratchpad): kg.py drives QEMU with sendkey + screendump→PNG; kvm_bs6.log shows TempleOS from C: reaching its desktop.
+- img sha256 d021880d…18fa; zip + bundle in archive and Library; installed by flash.py (95 s). H81: help/games answer; the store opens; C: is empty (0 sectors).
+- Next: rfOS as a mutable, rebootable face; the hatch read freeze; slow rounds when booted from C: (a root commit per write-out?).
