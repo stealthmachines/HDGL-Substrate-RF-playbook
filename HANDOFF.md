@@ -1,5 +1,12 @@
 # HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
 
+# UPDATE 2026-12-22 13:20Z: gate8l on the H81 (help tree, view/F12); stall named; side quests
+- Install over the cable works since 8j (flash.py first try, 8k and 8l). `overlord last` works on metal.
+- 8k screen on the stall: exits by reason per 300 rounds: 30 (port) 3.19M, 32 (WRMSR) 1.06M, 52 (preemption timer) 300, 7: 67; last port 0x177 in. = TempleOS polls the CD (secondary ATA status) and yields (WRMSR = task switch) while copying ACDefs.DATA.Z (RedSea entry clus 533, 11,837,081 bytes, ends block 5913 of 8472). Not C:. CD state not read yet.
+- Hatch read freeze #4: read_block(0x8DEC0) (face_nodes at_* vars; map via nasm -P with [map symbols]) with a Temple session open. Josef: keyboard still worked (CPU alive, network side). RAM log was gone after his reset (no ZROVLOG1), so that reset did not keep RAM. Reads with no face open (flash verify) fine. Seen only with Temple so far.
+- Josef 13:01-13:05Z side quests: 1) help as trees, 2) push TempleOS aside / toggle faces, 3) mutable/rebootable rfOS as a face ("rfOS" = this project's name now). Next big task after: rfOS face with moire HDGL-SQL disk.
+- gate8l 51e62d8 on 8k: payload `help [branch]` (hp_tab: faces disks hardware hatch lattice radio keys console), runtime `help` forwards to the payload (flat list only if no payload); `view [console|templeos]` in face_nodes (cycle console -> faces with screens -> console; console clears rows 0..22); runtime F12 (scan 0x58 -> code 0x84) runs `view` and reprints the prompt + half-typed line. QEMU: help/view/F12 (monitor sendkey f12) OK; H81: help, view cycle with Temple OK. img sha256 9edaf40c...936c.
+
 # UPDATE 2026-12-22 13:15Z: gate8k built (face says what it spins on)
 - gate8k c7f2721 on gate8j, face_firmware.asm + README: tf_exit counts exits by reason (tf_why[64]), tf_io keeps tf_lastio (exit qualification); `moire templeos screen` prints the counts since the last look (and clears them), last port + in/out, and 16 code bytes at TF_GRAM+RIP (TempleOS identity-pages; RIP < 0x20000000-16). No hatch memory read needed (those reads hung the H81).
 - Installer stall analysis so far: RIP 0x40:0x22545 fixed, ~14,000 exits per round, irqs only 1/round, 0x61 is modeled (refresh toggles per read), 0x92 modeled. Status reads of 1F7 are traced only when the value changes, so a spin on an unchanged status is invisible in the ATA trace.
