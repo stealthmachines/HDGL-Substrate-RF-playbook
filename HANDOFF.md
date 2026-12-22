@@ -1,5 +1,11 @@
 # HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
 
+# UPDATE 2026-12-22 14:25Z: gate8m: TempleOS installed onto C: on the H81
+- LOCAL FACE TESTING: WSL Ubuntu-22.04 has /dev/kvm with nested VMX. Run QEMU as root (`wsl -d Ubuntu-22.04 -u root`): -enable-kvm -cpu host -m 2048, image truncated to 64M with TempleOS.ISO dd'd at LBA 81920 (/root/k.img). Driver: scratchpad kd.py (types lines over serial, LIM per-line timeout, XP='monitor cmds' dumps at end: `xp /64xb <addr>` reads this OS's memory). Symbols: nasm -P with `[map symbols /tmp/sub.map]` gives an identical substrate.bin + map.
+- Cause of the stall: CD channel absent slave status read 0xFF (BSY) forever; TempleOS times out a READ(12) (LBA 4440, 4032 blocks), resets the CD (SRST -> signature), re-probes, selects the slave and polls 0x177 forever. Fix (face_nodes at_io): unit 1 status (0x177/0x376) reads 0, as gate8f did for C:.
+- gate8m 7e4813a on 8l. Locally and on the H81 the installer runs to "Reboot Now (y or n)?": 78,892 C: sectors held (85-88k written). Use 500-round steps (a 3000-round step once stopped answering locally; not chased yet). img sha256 cb06c7fd...6482; installed on the H81 via flash.py.
+- NEXT: face boots from its own hard disk (INT 13h drive 0x80 in face firmware, MBR at 0:7C00): TempleOS from C: after "Reboot Now", and the rfOS face (rfOS's boot area as a copy-on-write disk in HDGL-SQL, rebootable). Then the hatch read freeze.
+
 # UPDATE 2026-12-22 13:20Z: gate8l on the H81 (help tree, view/F12); stall named; side quests
 - Install over the cable works since 8j (flash.py first try, 8k and 8l). `overlord last` works on metal.
 - 8k screen on the stall: exits by reason per 300 rounds: 30 (port) 3.19M, 32 (WRMSR) 1.06M, 52 (preemption timer) 300, 7: 67; last port 0x177 in. = TempleOS polls the CD (secondary ATA status) and yields (WRMSR = task switch) while copying ACDefs.DATA.Z (RedSea entry clus 533, 11,837,081 bytes, ends block 5913 of 8472). Not C:. CD state not read yet.
