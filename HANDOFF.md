@@ -1,5 +1,11 @@
 # HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
 
+# UPDATE 2026-12-22 13:15Z: gate8k built (face says what it spins on)
+- gate8k c7f2721 on gate8j, face_firmware.asm + README: tf_exit counts exits by reason (tf_why[64]), tf_io keeps tf_lastio (exit qualification); `moire templeos screen` prints the counts since the last look (and clears them), last port + in/out, and 16 code bytes at TF_GRAM+RIP (TempleOS identity-pages; RIP < 0x20000000-16). No hatch memory read needed (those reads hung the H81).
+- Installer stall analysis so far: RIP 0x40:0x22545 fixed, ~14,000 exits per round, irqs only 1/round, 0x61 is modeled (refresh toggles per read), 0x92 modeled. Status reads of 1F7 are traced only when the value changes, so a spin on an unchanged status is invisible in the ATA trace.
+- img sha256 979d1f6f...68ee; identity ZRPHYLLO:ACEA3E498505071718E45D7510E00AE2. zip+bundle in archive + Library. 8k includes 8j.
+- NEXT: Josef flashes 8k; `moire templeos new`, 3000, type y, type y, step to the stall, `screen` twice.
+
 # UPDATE 2026-12-22 12:55Z: gate8j built (hatch log)
 - Black box after Josef's 12:18Z reset: Temple's last line (`screen`) ended cleanly; the hatch was idle when the cable went quiet. Asked Josef whether the H81 still took keys at the reset (NIC-only death vs CPU hang): no answer yet.
 - gate8j 5aca44b (branch gate8j on gate8i), overlord.asm only + README: hatch log at OVL_RAM 0x36F08000 (prev copy 0x36F0A000, magic ZROVLOG1, 256 x 16 B entries: op|0x100, [RXB+15], [RXB+19], t=TSC>>20): every frame obeyed, heartbeat every 4096 wait turns, OVL_IN = opcode being served (0 = waiting), ring rebuilds, TX failures. `overlord last` prints the last boot's. Idle repair: was 3,000,000 turns then ack+RX-on; now after OVL_QUIET 8192 (TSC>>20, ~2.5 s) with no frame, ov_arm_rx rebuilds the ring (resync). Turn count was stretched by 8i's USB poll.
