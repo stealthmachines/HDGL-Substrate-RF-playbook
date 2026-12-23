@@ -130,3 +130,11 @@ Where it stands: stock TempleOS V5.03 boots on the H81 to "MultiCore Start" (581
 - T: is RedSea inside TempleOS's ISO (boot block 88: sig 0x88 at +3, root block at +24; 64-byte entries: attr, name[38], block +40, size +48; attr 0x10 dir). .Z = TempleOS LZW (Kernel/Compress.HC ArcExpandBuf, 17-byte header, 9..12-bit codes, table recycled at 12 bits); the expander matched the sources byte for byte. QEMU needs -m 2048 and the image padded to 64 MB for the ISO; the H81 stick already has it at LBA 81920.
 - High bss: `HIRES name, bytes` (omega.asm) puts a buffer above 11 MB (0x0B30000..0x0C00000, cleared at boot). Put new big buffers there, never in low bss. Payload is 189,912 of 196,608 bytes: the next growth needs SUB_SECTORS 416.
 - Typed lines stop at 255 characters; longer programs come from T:.
+
+## HolyC over telnet (gate9f, 2026-12-23)
+Josef's numbers are his: opcodes 0x00-0x0C and 0xFF as in his scripts (0x09 EXPORT, 0x0A COPY, 0x0B ADD_CELL, 0x0C SUB_CELL, source slot in byte 1); rfOS's own ops sit above (0x0D-0x16). When his script and a gate disagree on a number, move ours, never his. Every script of his gets a row in docs/HOLYC_SCRIPTS.md (where it lives, what changed, why) in the same commit that uses it.
+- Read every one of his messages in the thread before building (an older page needs the cursor; long bodies need read_messages_by_id full_bodies). gate9e missed his 06:50 message this way.
+- A visitor's line is ONE say frame: 227 bytes, ark telnet cuts at 203 chars. Anything longer must come in parts (exec+ ... exec). The world line already does seal, cable 0x88B5 kind 0x5A, and "A i/m" answers: never write a second framer.
+- Anything a visitor can send must be bounded in the face itself: pc inside its words, text inside, steps capped (FIRE/WATER turns count), sizes capped. tests/holyc/world.py tests each bound; check.sh runs it.
+- An identity (like N_E - N_phi = 2a^2) checks nothing about a step; say so plainly rather than call it a check.
+- H81 world-line test without ark telnet: h81run.sh flashes, then seq3 "Hw:30:<line>" steps: `world`, then the lines (driver h81w.py reads them from a file, so atoms need no shell quoting). The cable path from ark telnet itself needs Linux with the cable: not on this PC.
