@@ -29,7 +29,7 @@
 1. Onion shells: organize faces and their keys more cleanly, the mouse as a second (less reliable) way, three levels deep by default with a flag to go further. He asked to talk it through first.
 2. TempleOS-Primitives final step: rebuild Compiler.BIN and 0000Kernel.BIN.C inside TempleOS twice (gen1 builds gen2) on a blank disk, compare with the bindeep comparator. His pasted commands are not canonical; check them against the disc source.
 3. krnl and t2sde as faces (`moire rfos krnl`, `moire t2sde field`): asked 22 Dec, never built (he chose hardware-into-fabric first).
-4. TempleOS still runs as one VT-x guest. Josef objected to VT-x (22-23 Dec); the native route is the HolyC lowering (gate9e+). The x86 stepper (gate9d) stopped at "MultiCore Start".
+4. Both of Josef's routes are built: the stepper (`moire templeos gateless`, gate9d, no VT-x) and the gate (`moire templeos holyc`, gate9e). Open: the stepper only boots TempleOS to "MultiCore Start", so the desktop still needs VT-x (Josef objects to VT-x); the gate runs TempleOS programs, not the whole OS. Next: get the stepper past MultiCore Start.
 5. Hardware as one fabric: the GPU and other engines are not yet in it.
 6. `%e`/`%g` in Print; the remaining TempleOS demos through `moire templeos holyc`.
 7. ark telnet: `--cable` from a real Linux host untested; port 2323 closed until his go.
