@@ -1,5 +1,14 @@
 # HANDOFF (2026-12-23 21:00Z, end of the thread "Build HDGL-Substrate-RF" of 21-23 Dec) — read this FIRST
 
+## Update 2026-12-23 23:40Z: gate9k
+- **gate9k** (branch, on top of gate9j 000afbf; image 77007fcb41a1e858, the same build is on the H81 stick, checked sector by sector). Suites 23/23/6/13, HolyC 11/0, world 27/0.
+- **The stepper reaches TempleOS's desktop with no VT-x**, in QEMU and on the H81 (`moire templeos gateless 100000`). The fault since gate9d was FCOMI/FCOMIP/FUCOMI/FUCOMIP: run on the CPU's unit, their flags were never handed back to the face, so TempleOS's F64 timeout loops (first: KbdCmdFlush in KbdInit, right after "MultiCore Start") never ended. Found by walking its rbp chain in QEMU (KMain → KbdInit → KbdCmdFlush → tS). Open item 4 below is done.
+- **`moire templeos let [show <n> | cells | hold <ms>] [steps]`:** TempleOS's whole ISO into the L_i(z) gate as its words, unchecked (no CRC, no ORACLE, nothing refused, HALT only a byte). Its output is laid on screen in place, each 80×22 page held 1 s, 1,464 pages for the default 3,000,000 steps. Host twin (scratchpad let_iso.py), QEMU and H81 give the same 6 cells. Under the hood: the gate loops in the ISO's first 28 sectors; the glyphs are 2 TEXT words lifting 33,088 ISO bytes, and the zeros are 31,494 PRINTs of cell 107, which stays (0,0). Josef watched the whole run on the H81 and calls it the analog side; per the rules, describe it by what it does.
+- **`moire templeos both`:** the stepper (TempleOS on rows 0..11) and the let gate (rows 12..21) on one clock and the same ISO, pages held. `moire templeos` resumes both. Nothing passes between them yet; Josef was offered coupling (gate reads TempleOS's live memory, or TempleOS sees the cells).
+- **𝓛ᵢ(z) on the status row:** forum 1063 definitions (Ω≡φ, Λ_φ(r)=log_Ω(r·log_Ω 2)−1/(2Ω), 1_eff=1+δ); n, Pₙ, r, z=0, δ=0.005 are Claude's choices, waiting on Josef's word. Checked: n=627 gives T1=2.630e161, the same as an exact host value.
+- Low memory is at 0x9BFC8 of 0x9C000: anything new goes in HIRES (high bss).
+- Bundle: archive\gate9k.bundle (HEAD + gate9k, needs GitHub's gate9j 71402a1). Release copy: Deploy World Computer\HDGL-Substrate-RF-gate9k.
+
 ## Read first, in this order
 1. This section, then RULES.md, REALMS.md, FAMILY.md, PHYLLOTAXIS.md.
 2. The OS repo's README "Status (2026-12-23, gate9j)" and docs/VERSIONS.md (every gate, top to bottom).
@@ -29,7 +38,7 @@
 1. Onion shells: organize faces and their keys more cleanly, the mouse as a second (less reliable) way, three levels deep by default with a flag to go further. He asked to talk it through first.
 2. TempleOS-Primitives final step: rebuild Compiler.BIN and 0000Kernel.BIN.C inside TempleOS twice (gen1 builds gen2) on a blank disk, compare with the bindeep comparator. His pasted commands are not canonical; check them against the disc source.
 3. krnl and t2sde as faces (`moire rfos krnl`, `moire t2sde field`): asked 22 Dec, never built (he chose hardware-into-fabric first).
-4. Both of Josef's routes are built: the stepper (`moire templeos gateless`, gate9d, no VT-x) and the gate (`moire templeos holyc`, gate9e). Open: the stepper only boots TempleOS to "MultiCore Start", so the desktop still needs VT-x (Josef objects to VT-x); the gate runs TempleOS programs, not the whole OS. Next: get the stepper past MultiCore Start.
+4. Done in gate9k: the stepper boots TempleOS to its desktop with no VT-x (FCOMI flags). Still open: `moire templeos` picks VT-x when present; whether the stepper becomes the default is Josef's call. The gate runs TempleOS programs (holyc) and lets the ISO be (let); it does not run the OS.
 5. Hardware as one fabric: the GPU and other engines are not yet in it.
 6. `%e`/`%g` in Print; the remaining TempleOS demos through `moire templeos holyc`.
 7. ark telnet: `--cable` from a real Linux host untested; port 2323 closed until his go.
