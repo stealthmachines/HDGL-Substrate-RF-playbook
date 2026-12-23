@@ -138,3 +138,10 @@ Josef's numbers are his: opcodes 0x00-0x0C and 0xFF as in his scripts (0x09 EXPO
 - Anything a visitor can send must be bounded in the face itself: pc inside its words, text inside, steps capped (FIRE/WATER turns count), sizes capped. tests/holyc/world.py tests each bound; check.sh runs it.
 - An identity (like N_E - N_phi = 2a^2) checks nothing about a step; say so plainly rather than call it a check.
 - H81 world-line test without ark telnet: h81run.sh flashes, then seq3 "Hw:30:<line>" steps: `world`, then the lines (driver h81w.py reads them from a file, so atoms need no shell quoting). The cable path from ark telnet itself needs Linux with the cable: not on this PC.
+
+## TempleOS's Print on the gate (gate9g, 2026-12-23)
+TempleOS's own source on T: is the ground truth for what a HolyC construct does: read it off the ISO (scratchpad isoz.py <iso> /Kernel/StrPrint.HC.Z; MSYS_NO_PATHCONV=1 so "/Kernel/..." isn't turned into a Windows path) before building from anyone's description. In Print, `h` is the aux number (h? units, h<n> thousands or repeats), not hex; `t` is a flag.
+- Josef moved PRINT to 0x17 (08:12) so 0x0D..0x16 stay exactly gate9f's: when he names a number, take it, and check every gate9f program still lowers to the same words (old twin from git show against the new).
+- Formats: twin tos_print and rfOS hz_pfmt run the same steps as StrPrintJoin; F64 steps are exact integers rounded as the x87 does. Verify with check.sh AND a random-format comparison (both sides, byte for byte) before the H81.
+- The twin writes latin-1 (byte for byte, as rfOS shows it). On the hatch, seq3 decodes output as ascii with replacement and prints to a cp1252 pipe: a byte >= 0x80 (TempleOS's mu, 0xE6) raised inside collect() and looked like "no completion". Run seq3 with PYTHONIOENCODING=utf-8 (h81w.py does). Read OV_CON+4/+8/+0x10 directly to tell a host-tool fault from a board fault.
+- Bare-string and 'char' statements are TempleOS's Print / PutChars; char constants pack lowest byte first.
