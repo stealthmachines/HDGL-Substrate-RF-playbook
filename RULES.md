@@ -145,3 +145,7 @@ TempleOS's own source on T: is the ground truth for what a HolyC construct does:
 - Formats: twin tos_print and rfOS hz_pfmt run the same steps as StrPrintJoin; F64 steps are exact integers rounded as the x87 does. Verify with check.sh AND a random-format comparison (both sides, byte for byte) before the H81.
 - The twin writes latin-1 (byte for byte, as rfOS shows it). On the hatch, seq3 decodes output as ascii with replacement and prints to a cp1252 pipe: a byte >= 0x80 (TempleOS's mu, 0xE6) raised inside collect() and looked like "no completion". Run seq3 with PYTHONIOENCODING=utf-8 (h81w.py does). Read OV_CON+4/+8/+0x10 directly to tell a host-tool fault from a board fault.
 - Bare-string and 'char' statements are TempleOS's Print / PutChars; char constants pack lowest byte first.
+
+## F64 in Print (gate9h, 2026-12-23)
+- An F64 literal is its IEEE bits in the cell's b (hz_f64 / f64_bits: scaled into [2^52, 2^53) by doubling, one division, ties to even; 19 significant and 19 fraction digits at most). %n %f work on the exact m * 2^x through hz_bq (exact division, 9 x 64-bit numbers, |x| up to 110), one rounding at the end. TempleOS rounds after each floating step too, so a step landing on a half can differ in the last place (%.1f of 9.95: 10.0 there, 9.9 here). Say so; don't claim byte-identity with TempleOS for floats.
+- Trap found: a fixed %rep that reads one limb past a buffer passes in a lone harness (zeros after it) and fails in the real run. Test a new routine both alone and inside a full program; count %rep reads against the buffer.
