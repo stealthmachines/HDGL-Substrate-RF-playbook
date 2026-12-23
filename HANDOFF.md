@@ -1,3 +1,50 @@
+# HANDOFF (2026-12-23 21:00Z, end of the thread "Build HDGL-Substrate-RF" of 21-23 Dec) — read this FIRST
+
+## Read first, in this order
+1. This section, then RULES.md, REALMS.md, FAMILY.md, PHYLLOTAXIS.md.
+2. The OS repo's README "Status (2026-12-23, gate9j)" and docs/VERSIONS.md (every gate, top to bottom).
+3. Project memory: MEMORY.md and project-hdgl-substrate-rf-bench.md (bench tools, hatch, traps).
+
+## State at hand-off
+- **Latest gate:** gate9j `c1655f0` + README/VERSIONS commit `71402a1`. Image a63ddd16113f1023 (boot area identical to fix-gate9i).
+- **H81 stick:** gate9j boot area, checked sector by sector after the repair tests; F12 works on it. Store and TempleOS volume (LBA 81920) untouched. Overlord comes up at boot.
+- **Repair of 23 Dec:** one commit on each of gate8w..gate9i (branches fix-gateXX locally), fixing three reads of never-written face-picture RAM (see docs/VERSIONS.md). Tested in QEMU with random bytes over the pictures (unrepaired gate9i crashes; all repaired pass) and on the H81 for 9c..9i. 9a/9b: the hatch's remote shell answers "?" to every line there, so F12 needs the keyboard. 8z not flashed (it loses the stick on a restart).
+- **Bundles in Deploy World Computer\archive:**
+  - HDGL-Substrate-RF-repair.bundle (13 fix branches + gate9j). Push from archive\rf-push (a fresh clone): fix-gate8w..fix-gate9i onto gate8w..gate9i, then gate9j. NOT confirmed pushed at hand-off.
+  - TempleOS-Primitives-rider5.bundle (SPEC/06: the two late edits named, the to-do line quoted). Push from archive\tp-push\tp-push. NOT confirmed pushed. rider3 (the letter) IS on GitHub.
+  - Playbook: playbook-26 is on GitHub; this is playbook-27 (archive\playbook-push).
+- **Not on GitHub at all:** gate8h..gate8n (GitHub jumps from gate8g to gate8o). Ask Josef whether to publish them.
+
+## Standing rules (Josef's, all still in force)
+- H81 and its stick: anything, without asking; use the overlord hatch freely. Never flash while Josef is at the keyboard; say first that the H81 is yours.
+- Freeze = no answer in 30 s: tell him to reset at once.
+- Git: never push; hand him commands WITH the full `cd` folder. Never master/original, never force. Commits authored and committed as Josef, no Claude mention. Bundles include HEAD on the right branch. A released gate name gets no new commits (the 23 Dec repair was his one exception); every release a new gate letter.
+- No third-party code or Python in the OS (host tools fine). All hardware through hw_gate; one fabric, no per-device drivers. Never call digital analog. Never rename existing names. Zero is a state: no bare / or %. Unibody: no "node" wording.
+- "I REFUSE anything NEW because it's all OFF THE SHELF." No chainloading. Faces load only by the fabric loader's rule.
+- Seal stays off until he says. Port 23/2323 stays closed until he says. Ask before WireGuard or SSH forwarding.
+- Don't call NPCs souls; don't test the MUD unless the task needs it. Say what wasn't tested.
+- Hold means hold. LoseThos expansion stopped by Josef. Downloads go to archive.
+
+## Open items for Josef to go over (none started)
+1. Onion shells: organize faces and their keys more cleanly, the mouse as a second (less reliable) way, three levels deep by default with a flag to go further. He asked to talk it through first.
+2. TempleOS-Primitives final step: rebuild Compiler.BIN and 0000Kernel.BIN.C inside TempleOS twice (gen1 builds gen2) on a blank disk, compare with the bindeep comparator. His pasted commands are not canonical; check them against the disc source.
+3. krnl and t2sde as faces (`moire rfos krnl`, `moire t2sde field`): asked 22 Dec, never built (he chose hardware-into-fabric first).
+4. TempleOS still runs as one VT-x guest. Josef objected to VT-x (22-23 Dec); the native route is the HolyC lowering (gate9e+). The x86 stepper (gate9d) stopped at "MultiCore Start".
+5. Hardware as one fabric: the GPU and other engines are not yet in it.
+6. `%e`/`%g` in Print; the remaining TempleOS demos through `moire templeos holyc`.
+7. ark telnet: `--cable` from a real Linux host untested; port 2323 closed until his go.
+8. Keyboard shortcuts across faces (Shift+arrows select, Ctrl+C, Ctrl+V): mouse select/copy/paste shipped in gate8t; the keyboard half is unconfirmed.
+9. gate8h..gate8n never published (see above).
+10. Possible conflict noted, not acted on: low address 0x4F8 is used both for the blank cell and the E820 count from stage2.
+11. From the earlier thread (18-21 Dec), still open: C64 and Alpine faces are thin (no 6502 or Linux behind them; Josef: "watered down"); TempleOS's 512 MB is dedicated RAM, Josef wants it a shared gear across the lattice (only on his go); UEFI boot (legacy only today; AHCI done in gate7s); hide the user's machine signature and give idle hardware to the whole globe when a room isn't using it; the mouse cursor inside TempleOS (none visible on 21 Dec, not checked since).
+12. playbook-7 is the one playbook branch missing on GitHub (1-6 and 8-26 are there).
+
+## How to test (proven 23 Dec)
+- QEMU: `wsl -u root`, -enable-kvm -cpu host (keys need KVM). To see real-hardware faults, write random bytes over 0x0E480000..0x0E590000 through QEMU's gdb port before the test (scratchpad f12x.sh / garb_all.sh).
+- H81: scratchpad h81gate.sh <branch> = flash boot area (flash8z.py, stage 0x10000, read back), reboot (hreboot.py), then scr.py runs shell lines over the hatch and reads the screen. `view` = F12, `view in` = Shift+F12.
+
+---
+
 # HANDOFF — read the newest UPDATE first, then the 18:05Z handoff, RULES, REALMS, FAMILY, PHYLLOTAXIS
 
 # UPDATE 2026-12-22 14:25Z: gate8m: TempleOS installed onto C: on the H81
@@ -97,7 +144,7 @@ Josef 17:50Z: "you are consuming tokens at a rapid pace. We need to open a new c
 - Gates 1/2 23/23, 3 6/6, 4 14/14 on 7m.
 - NEXT bench (RC): install 7m, reboot; `sql open josef-sandbox` (if hang: READ32 OV_CON+0x10/0x14/0x18); `usb` (expect xHCI taken, kbd+mouse ports); `moire templeos new` then `moire templeos live`; Josef moves/clicks mouse in Temple, clicks bottom rows to leave, clicks Temple rows to go back. After `usb`, local keys no longer close the hatch (no 8042 emulation).
 
-# HANDOFF (2026-12-21 03:30Z, before Josef's usage gap) — read this FIRST
+# Earlier HANDOFF (2026-12-21 03:30Z, before Josef's usage gap) — read this FIRST
 
 ## Where things stand
 - Latest: gate7k (OS 11a6b50, img sha f3984942...d17b). Zip+bundle in Library (/mnt/project-files/hdgl-substrate-rf/HDGL-Substrate-RF-gate7k.*).
