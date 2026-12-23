@@ -106,3 +106,9 @@ The payload sits at 0x60000 with its bss after it. On the H81 the EBDA starts at
 
 ## Ark telnet (gate9b + repo ark-telnet 0.1)
 World lines are sealed say frames "Q hdgl://world <visitor> <line>"; keystream prefix bytes are ":yas" (say.asm stores dword ':yas', not "say:"). rfOS answers on the link a line came by (say_via). Visitors never hear the store open. The world needs the H81's overlord hatch open to hear the cable.
+
+## Trap: the payload loader reads whole 32-sector runs (gate9c)
+runtime64 loads SUB_SECTORS/32 runs of 32. With 304, only 288 were read and the payload's tail (strings) came up as garbage once .rodata crossed 0x84000. SUB_SECTORS is 320 now; keep it a multiple of 32; the Makefile checks the payload against what is loaded.
+
+## Gate coverage (gate9c)
+After the census every port touch of the payload and of the shell runtime goes through hw_gate (runtime via SUB_BASE+80, sub_gatefn; console keys as who=1, the user). Before the census: the first breadcrumbs and the payload load are made directly. hdgl_nic.asm is not included in any build. The inner (VT-x) code's `gate-ok` ports remain.
