@@ -149,3 +149,10 @@ TempleOS's own source on T: is the ground truth for what a HolyC construct does:
 ## F64 in Print (gate9h, 2026-12-23)
 - An F64 literal is its IEEE bits in the cell's b (hz_f64 / f64_bits: scaled into [2^52, 2^53) by doubling, one division, ties to even; 19 significant and 19 fraction digits at most). %n %f work on the exact m * 2^x through hz_bq (exact division, 9 x 64-bit numbers, |x| up to 110), one rounding at the end. TempleOS rounds after each floating step too, so a step landing on a half can differ in the last place (%.1f of 9.95: 10.0 there, 9.9 here). Say so; don't claim byte-identity with TempleOS for floats.
 - Trap found: a fixed %rep that reads one limb past a buffer passes in a lone harness (zeros after it) and fails in the real run. Test a new routine both alone and inside a full program; count %rep reads against the buffer.
+
+## Visitors and the real telnet loop (gate9i, ark telnet 0.2, 2026-12-23)
+- A world line arrives by say frame and can be ~200 bytes. Any buffer it passes through must hold SAY_MAX; tunnel.asm's tn_aurl (96) had been silently cutting it at 95, so long exec lines broke only on the real loop, never in world.py (which calls the world directly). Test long lines through say/tunnel, not only through hz_wcmd.
+- An answer is caught in tn_cap; size it for a visitor's whole run (24 KB, ~70 exports). A cut answer looks like "lost exports", not an error.
+- Low bss is at the EBDA wall (0x9C000): new tables go in HIRES. Payload room is SUB_SECTORS (now 416) in the Makefile; raise in steps of 32.
+- WSL is NAT: ark telnet there has no wire. For the real loop, a Windows-side relay (scapy on "Ethernet 8") passes hdgl:// datagrams to and from the cable unopened; say plainly that it stands in for --cable. Set the same private secret on both ends (say key / --secret).
+- Each visitor needs its own exec+ slot and owned cells; ark telnet sends exec- when a visitor leaves. Port 2323 stays closed until Josef says.
