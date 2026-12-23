@@ -100,3 +100,9 @@ What that means here (sources: hdgl_fabric_6.26 + hdgl_fabric_compute on josefku
 
 ## Trap: low memory vs the firmware's EBDA (gate8z, 2026-12-23)
 The payload sits at 0x60000 with its bss after it. On the H81 the EBDA starts at 0x9D800. gate8z's bss reached 0x9DE48: the bss clear wiped the firmware's USB state, INT 13h then failed, the stick's sector 0 could not be compared, and xHCI left the stick alone ("USB storage, not the boot disk"). No disk, not even over the hatch. gate9a moved wf_tx (18.5 KB) to 0x0E5A0000 and the Makefile now fails a build whose bss passes 0x9C000. Recovery without a re-flash: over the hatch write xh_sslot = the stick's slot (3), xh_scap, xh_sdisk = 1, st_kind[0] = 1 (addresses from a nasm map: -P file holding "[map all x.map]"), then the hatch's disk opcodes work again.
+
+## Faces still owed (Josef's list, final edit 2026-12-23 03:36Z)
+"moire rfos field, moire rfos krnl, moire t2sde field, moire templeos field, moire tccboot field" (links: github.com/rxrbln/krnl, github.com/rxrbln/t2sde, https://bellard.org/tcc/tccboot.html). Plus the TempleOS re-skin.
+
+## Ark telnet (gate9b + repo ark-telnet 0.1)
+World lines are sealed say frames "Q hdgl://world <visitor> <line>"; keystream prefix bytes are ":yas" (say.asm stores dword ':yas', not "say:"). rfOS answers on the link a line came by (say_via). Visitors never hear the store open. The world needs the H81's overlord hatch open to hear the cable.
