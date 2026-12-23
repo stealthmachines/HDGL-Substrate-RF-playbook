@@ -112,3 +112,14 @@ runtime64 loads SUB_SECTORS/32 runs of 32. With 304, only 288 were read and the 
 
 ## Gate coverage (gate9c)
 After the census every port touch of the payload and of the shell runtime goes through hw_gate (runtime via SUB_BASE+80, sub_gatefn; console keys as who=1, the user). Before the census: the first breadcrumbs and the payload load are made directly. hdgl_nic.asm is not included in any build. The inner (VT-x) code's `gate-ok` ports remain.
+
+## The gateless stepper: how it was built and how to carry it on (gate9d, 2026-12-23)
+Josef 04:43Z "Build the gateless gate"; 06:43Z "It's not either/or, it is and": the x86-64 stepper (runs stock TempleOS) AND the HolyC -> L_i(z) lowering pass (runs TempleOS's HolyC programs natively on the lattice). Say plainly that the stepper is an x86 instruction interpreter for that one face; rfOS itself is not an emulator.
+Procedure, slowly:
+1. Reuse before writing. The VT-x face's whole device side (tf_fw BIOS calls, face_nodes IDE/PIC/PIT/keyboard, the APIC/IO-APIC/HPET pages from tf_ept) stays. Only its record of the guest changes: every vmread/vmwrite in face_firmware/face_nodes became GVR/GVW (vmx_face.asm), which go to gx_vmr/gx_vmw (a field map) when gx_on=1.
+2. Stepper (face_gateless.asm, FB_GX=3, gx_ prefix): prefixes, ModRM/SIB, one jump table per opcode byte; flags come from the CPU doing the same ALU op (mask 0x8D5). Port touches, CPUID and MSRs become the exits VT-x made (tf_exit 30/10/31/32), so the device code is unchanged.
+3. Stages, each checked before the next: real-mode loader in QEMU (prints "Loading TempleOS"), then the H81 (QEMU is ~60x slower): 32-bit, 64-bit with its paging, x87, APIC, IDE string I/O. Command: `moire templeos gateless <rounds>`.
+4. Find each fault from the stop report: why, CS:IP, the bytes there, registers, its last 24 steps (and with -DGX_DBG the page walk and memory). An unknown opcode is the next thing to give.
+Bugs that cost time (check these first next time): a helper that sets AL called after loading the value to push (segment push lost its low byte); `add` after `bt` clobbering the guest CF (adc/sbb/rcl wrong, page tables corrupted); imm32 compares sign-extend (cmp rbx,0xFEE00000 never matched: compare ebx); make does not see included-file changes after rsync (touch omega.asm); REP STOS/MOVS one element at a time is too slow (page at a time now).
+Memory: low memory is nearly full (bss top ~0x9B1C8 of 0x9C000). New state goes above 11 MB: fx_sin_tab 0x0B00000, GX_AREA 0x0B10000 (absolute block, cleared by gx_open), rf_pcm 0x0B20000. Only gx_on/tf_gxreq stay in bss (must be zero at boot). SUB_SECTORS 384.
+Where it stands: stock TempleOS V5.03 boots on the H81 to "MultiCore Start" (581M instructions, 63 s) and waits there: its other cores (INIT/SIPI through its APIC) are not given yet.
