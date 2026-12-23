@@ -97,3 +97,6 @@ What that means here (sources: hdgl_fabric_6.26 + hdgl_fabric_compute on josefku
 - The 3rd party faces `moire rfos krnl` and `moire t2sde field` (exact names) are part of the answer to edge particulars, together with the universality in the HDGL-SQL repo (bindings, exe/elf/wasm) and HDGL-fabric v0.4.
 - Faces: no VT-x; nested faces cost nothing more the deeper they go (pictures of the one rfOS).
 - F12 (Josef 01:52Z): tap = next face, Shift+F12 = sub-shells, hold = full screen / split; in split each greater shell is a two-row sliver at the bottom, closest to the metal lowest, in its own colours (gate8z).
+
+## Trap: low memory vs the firmware's EBDA (gate8z, 2026-12-23)
+The payload sits at 0x60000 with its bss after it. On the H81 the EBDA starts at 0x9D800. gate8z's bss reached 0x9DE48: the bss clear wiped the firmware's USB state, INT 13h then failed, the stick's sector 0 could not be compared, and xHCI left the stick alone ("USB storage, not the boot disk"). No disk, not even over the hatch. gate9a moved wf_tx (18.5 KB) to 0x0E5A0000 and the Makefile now fails a build whose bss passes 0x9C000. Recovery without a re-flash: over the hatch write xh_sslot = the stick's slot (3), xh_scap, xh_sdisk = 1, st_kind[0] = 1 (addresses from a nasm map: -P file holding "[map all x.map]"), then the hatch's disk opcodes work again.
